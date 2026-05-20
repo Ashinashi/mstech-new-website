@@ -1,292 +1,109 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   motion,
-  useScroll,
-  useTransform,
-  useSpring,
-  useMotionValue,
-  useInView,
-  animate,
 } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { Factory, Droplet, Settings, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import heroBg from "@/assets/hero-bg.jpg";
-import engineeringImg from "@/assets/engineering.jpg";
+import factoryWeldingImg from "@/assets/factory_welding.png";
+import factoryAssemblyImg from "@/assets/factory_assembly.png";
+import mechanicalImg from "@/assets/mechanical_factory.png";
 import factoryImg from "@/assets/factory.jpg";
+import engineeringImg from "@/assets/engineering.jpg";
 import electricalImg from "@/assets/electrical.jpg";
 import hitechImg from "@/assets/hitech.jpg";
-import productRangeImg from "@/assets/product-range.jpg";
+import solarFarmImg from "@/assets/solar_farm.png";
+import laserCuttingImg from "@/assets/laser_cutting.png";
+import industrialPackingImg from "@/assets/industrial_packing.png";
+import powderCoatingImg from "@/assets/powder_coating.png";
+import electricalSwitchgearImg from "@/assets/electrical_switchgear.png";
 
 export const Route = createFileRoute("/")({
   component: Index,
 });
 
-import { Reveal, ScrollProgress, CountUp, SplitTitle, TiltCard, Marquee, GlowOrb } from "@/components/ui/animations";
+import { Reveal, ScrollProgress, CountUp } from "@/components/ui/animations";
 
 /* ---------- Hero ---------- */
 
 function Hero() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
-  const titleY = useTransform(scrollYProgress, [0, 1], [0, -120]);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  
+  const slides = [
+    { img: factoryWeldingImg },
+    { img: mechanicalImg },
+    { img: factoryAssemblyImg },
+  ];
 
-  // Mouse parallax
-  const mx = useMotionValue(0);
-  const my = useMotionValue(0);
-  const smx = useSpring(mx, { stiffness: 60, damping: 20 });
-  const smy = useSpring(my, { stiffness: 60, damping: 20 });
-  const orb1X = useTransform(smx, (v) => v * 30);
-  const orb1Y = useTransform(smy, (v) => v * 30);
-  const orb2X = useTransform(smx, (v) => v * -45);
-  const orb2Y = useTransform(smy, (v) => v * -25);
-  const titleTX = useTransform(smx, (v) => v * 20);
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [slides.length]);
 
   return (
-    <section
-      ref={ref}
-      onMouseMove={(e) => {
-        const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
-        mx.set((e.clientX - r.left) / r.width - 0.5);
-        my.set((e.clientY - r.top) / r.height - 0.5);
-      }}
-      className="relative min-h-screen overflow-hidden bg-hero"
-    >
-      {/* Floating orbs with mouse parallax */}
-      <motion.div style={{ x: orb1X, y: orb1Y }}>
-        <GlowOrb className="-top-40 -left-40" color="#1E3A8A" size={700} />
-      </motion.div>
-      <motion.div style={{ x: orb2X, y: orb2Y }}>
-        <GlowOrb className="-bottom-32 right-0" color="#2563EB" size={600} />
-      </motion.div>
-      <GlowOrb className="top-1/3 right-1/4" color="#60A5FA" size={400} />
-
-      <motion.img
-        src={heroBg}
-        alt=""
-        style={{ y, opacity }}
-        className="absolute inset-0 h-full w-full object-cover opacity-40 mix-blend-luminosity"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-background/30 via-transparent to-background" />
-
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "linear-gradient(#60A5FA 1px, transparent 1px), linear-gradient(90deg, #60A5FA 1px, transparent 1px)",
-          backgroundSize: "80px 80px",
-        }}
-      />
-
-      {/* Animated SVG beams */}
-      <svg className="pointer-events-none absolute inset-0 h-full w-full opacity-30" aria-hidden>
-        <motion.line
-          x1="0"
-          y1="20%"
-          x2="100%"
-          y2="40%"
-          stroke="#60A5FA"
-          strokeWidth="1"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: [0, 0.8, 0] }}
-          transition={{ duration: 4, repeat: Infinity, repeatDelay: 1 }}
-        />
-        <motion.line
-          x1="100%"
-          y1="60%"
-          x2="0"
-          y2="80%"
-          stroke="#2563EB"
-          strokeWidth="1"
-          initial={{ pathLength: 0, opacity: 0 }}
-          animate={{ pathLength: 1, opacity: [0, 0.6, 0] }}
-          transition={{ duration: 5, repeat: Infinity, repeatDelay: 0.5, delay: 1 }}
-        />
-      </svg>
-
-      <motion.div
-        style={{ opacity, y: titleY, x: titleTX }}
-        className="relative z-10 mx-auto flex min-h-[100dvh] max-w-7xl flex-col items-center justify-center px-4 sm:px-6 text-center"
-      >
-        {/* Center Content */}
-        <div className="flex flex-col items-center justify-center mt-12 md:mt-20">
-          <div className="relative flex items-center justify-center">
-          {/* Rotating ring around 28 */}
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 animate-spin-slow"
-            style={{ width: "min(80vw, 30rem)", height: "min(80vw, 30rem)" }}
-          >
-            <svg viewBox="0 0 200 200" className="h-full w-full">
-              <defs>
-                <linearGradient id="ring" x1="0" x2="1">
-                  <stop offset="0%" stopColor="#60A5FA" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#60A5FA" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#60A5FA" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <circle
-                cx="100"
-                cy="100"
-                r="96"
-                stroke="url(#ring)"
-                strokeWidth="0.5"
-                fill="none"
-                strokeDasharray="2 4"
-              />
-              <circle
-                cx="100"
-                cy="100"
-                r="80"
-                stroke="#2563EB"
-                strokeOpacity="0.3"
-                strokeWidth="0.3"
-                fill="none"
-              />
-            </svg>
-          </motion.div>
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 -translate-x-1/2 -translate-y-1/2 animate-spin-reverse"
-            style={{ width: "min(70vw, 26rem)", height: "min(70vw, 26rem)" }}
-          >
-            <svg viewBox="0 0 200 200" className="h-full w-full">
-              <circle
-                cx="100"
-                cy="100"
-                r="96"
-                stroke="#60A5FA"
-                strokeOpacity="0.4"
-                strokeWidth="0.3"
-                fill="none"
-                strokeDasharray="6 8"
-              />
-            </svg>
-          </motion.div>
-
-          <motion.h1
-            initial={{ opacity: 0, scale: 0.7, filter: "blur(20px)" }}
-            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-            className="relative font-display text-[30vw] sm:text-[20vw] lg:text-[14rem] xl:text-[16rem] font-black leading-[0.85] tracking-tighter"
-          >
-            <span className="text-electric animate-text-glow">28</span>
-            <motion.span
-              aria-hidden
-              animate={{ scale: [1, 1.15, 1], opacity: [0.45, 0.7, 0.45] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-              className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl bg-[radial-gradient(circle,#60A5FA_0%,#2563EB_40%,transparent_70%)]"
-            />
-            {/* Shimmer sweep */}
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-0 rounded-full animate-shimmer mix-blend-overlay"
-            />
-          </motion.h1>
+    <section className="relative min-h-screen flex flex-col justify-center bg-black text-white overflow-hidden pt-24">
+      {/* Background Slides */}
+      {slides.map((slide, index) => (
+        <div
+          key={index}
+          className={`absolute inset-0 transition-opacity duration-1000 ${
+            index === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0"
+          }`}
+        >
+          <div className="absolute inset-0 bg-black/60 z-10" />
+          <img src={slide.img} alt={`Slide ${index + 1}`} className="absolute inset-0 h-full w-full object-cover" />
         </div>
+      ))}
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 1 }}
-          className="mt-2 sm:-mt-2 md:-mt-6 flex items-center gap-4"
-        >
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-            style={{ originX: 1 }}
-            className="h-px w-16 bg-gradient-to-r from-transparent to-primary-glow"
-          />
-          <span className="font-display text-2xl font-light uppercase tracking-[0.5em] ml-[0.5em]">
-            <SplitTitle text="Years" />
-          </span>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={{ scaleX: 1 }}
-            transition={{ delay: 0.8, duration: 1 }}
-            style={{ originX: 0 }}
-            className="h-px w-16 bg-gradient-to-l from-transparent to-primary-glow"
-          />
-        </motion.div>
-
-        </div>
-
-        {/* Bottom Content */}
-        <div className="absolute bottom-8 left-0 right-0 flex flex-col items-center justify-end w-full px-4">
-          <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          className="inline-block rounded-full border border-primary-glow/30 bg-glass px-5 py-2 text-[10px] uppercase tracking-[0.5em] text-primary-glow"
-        >
-          Industrial Excellence Since 1996
-        </motion.p>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.7, duration: 1 }}
-          className="mx-auto mt-6 max-w-2xl text-center text-base text-muted-foreground md:text-lg"
-        >
-          “Shaping Industrial Progress with Innovative, Dependable & Scalable Solutions Worldwide.”
-        </motion.p>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 1 }}
-          className="mt-8 flex flex-col items-center gap-3 text-[10px] uppercase tracking-[0.5em] text-muted-foreground"
-        >
-          <div className="relative h-12 w-px bg-primary-glow/20">
-            <motion.div
-              animate={{ y: [0, 48, 0] }}
-              transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-              className="absolute inset-x-0 top-0 h-3 w-px bg-primary-glow shadow-[0_0_10px_#60A5FA]"
-            />
+      {/* Content */}
+      <div className="relative z-20 mx-auto w-full max-w-5xl px-4 sm:px-6 md:px-8 pt-20 pb-48 text-center flex flex-col items-center">
+        <Reveal>
+          <p className="font-bold tracking-widest text-lg sm:text-xl mb-4 text-white drop-shadow-md">
+            Industrial Excellence Since 1996
+          </p>
+          <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-black leading-tight tracking-tight mb-4 drop-shadow-lg">
+            28 Years Of <br />
+            Shaping Progress.
+          </h1>
+          <p className="mx-auto max-w-2xl text-base font-light text-white/50 mb-12 tracking-wide">
+            Shaping Industrial Progress with Innovative, Dependable & Scalable Solutions Worldwide.
+          </p>
+          
+          <div className="flex flex-col items-center gap-12">
+            <button className="bg-primary hover:bg-primary-deep text-white px-8 py-4 text-sm font-bold tracking-widest uppercase transition-colors shadow-lg">
+              Get to Know Us
+            </button>
+            
+            {/* Dots (now in normal flow to avoid overlapping) */}
+            <div className="flex justify-center gap-3 z-30">
+              {slides.map((_, index) => (
+                <button
+                  key={index}
+                  onClick={() => setCurrentSlide(index)}
+                  className={`w-3 h-3 rounded-full transition-all ${
+                    index === currentSlide ? "bg-white scale-125" : "bg-white/30 hover:bg-white/60"
+                  }`}
+                  aria-label={`Go to slide ${index + 1}`}
+                />
+              ))}
+            </div>
           </div>
-        </motion.div>
-        </div>
-      </motion.div>
+        </Reveal>
+      </div>
 
-      {/* Bottom curved arc */}
-      <svg
-        className="absolute bottom-0 left-0 w-full"
-        viewBox="0 0 1440 200"
-        preserveAspectRatio="none"
-        aria-hidden
-      >
-        <defs>
-          <linearGradient id="arc1" x1="0" x2="1">
-            <stop offset="0%" stopColor="#1E3A8A" stopOpacity="0" />
-            <stop offset="50%" stopColor="#2563EB" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#1E3A8A" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path d="M0,200 Q720,40 1440,200 Z" fill="url(#arc1)" opacity="0.4" />
-        <motion.path
-          d="M0,200 Q720,80 1440,200"
-          stroke="#60A5FA"
-          strokeWidth="1"
-          fill="none"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 0.6 }}
-          transition={{ duration: 2.5 }}
-          viewport={{ once: true }}
-        />
-        <motion.path
-          d="M0,200 Q720,120 1440,200"
-          stroke="#60A5FA"
-          strokeWidth="1"
-          fill="none"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 0.3 }}
-          transition={{ duration: 3, delay: 0.4 }}
-          viewport={{ once: true }}
-        />
-      </svg>
+      {/* Red Banner */}
+      <div className="absolute bottom-0 left-0 w-full bg-primary py-10 px-8 z-30">
+        <div className="mx-auto max-w-7xl flex flex-col md:flex-row items-center justify-between gap-6">
+          <h2 className="text-3xl md:text-4xl font-bold text-white tracking-wide">
+            A High Quality Industrial Services
+          </h2>
+          <button className="bg-[#1a1a1a] hover:bg-black text-white px-8 py-4 text-sm font-bold tracking-widest uppercase transition-colors">
+            Discover More
+          </button>
+        </div>
+      </div>
     </section>
   );
 }
@@ -306,528 +123,316 @@ function BeyondSection() {
   ];
 
   return (
-    <section className="relative overflow-hidden py-20 md:py-40">
-      <GlowOrb className="-left-40 top-20" color="#1E3A8A" size={600} />
-      <GlowOrb className="-right-32 bottom-10" color="#2563EB" size={500} />
+    <section className="relative py-20 md:py-32 bg-background">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-center">
+          {/* Left: Image with floating stats */}
+          <Reveal className="relative">
+            <div className="relative h-[600px] w-full">
+              <img src={factoryAssemblyImg} alt="Factory" className="h-full w-full object-cover" />
+            </div>
+          </Reveal>
 
-      <div className="relative mx-auto grid max-w-7xl gap-10 sm:gap-20 px-4 sm:px-6 md:px-8 md:grid-cols-2 md:items-center">
-        <Reveal>
-          <p className="mb-4 text-[10px] uppercase tracking-[0.5em] text-primary-glow">
-            /// MS TECH
-          </p>
-          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.95] tracking-tight">
-            Beyond <br />
-            <span className="text-electric italic font-light">Expectations.</span>
-          </h2>
-          <div className="mt-8 h-px w-24 bg-gradient-to-r from-primary-glow to-transparent" />
-          <p className="mt-8 max-w-md text-muted-foreground leading-relaxed">
-            For nearly three decades, MS TECH has been pushing the limits of what's possible. We combine exceptional craftsmanship, cutting-edge innovation, and industrial-grade reliability into every project we deliver. Our holistic approach ensures that each solution is tailored to meet the evolving demands of modern industries, guaranteeing optimal performance and enduring quality.
-          </p>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <div className="relative">
-            {/* floating glass card */}
-            <div className="absolute -inset-4 rounded-[2.5rem] bg-electric opacity-20 blur-2xl" />
-            <div className="relative grid grid-cols-1 gap-3 rounded-[2.5rem] border border-primary-glow/20 bg-glass p-8 shadow-card sm:grid-cols-2">
+          {/* Right: Content */}
+          <Reveal delay={0.2}>
+            <div className="flex items-center gap-4 mb-4">
+              <span className="h-px w-12 bg-primary"></span>
+              <span className="text-primary font-bold tracking-widest uppercase text-sm">About Company</span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black leading-tight uppercase text-foreground mb-6">
+              Beyond <br />
+              <span className="text-primary">Expectations.</span>
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              For nearly three decades, MS TECH has been pushing the limits of what's possible. We combine exceptional craftsmanship, cutting-edge innovation, and industrial-grade reliability into every project we deliver. Our holistic approach ensures optimal performance and enduring quality.
+            </p>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {features.map((f, i) => (
-                <motion.div
-                  key={f}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.05, duration: 0.5 }}
-                  className="group flex items-center gap-3 rounded-2xl border border-primary-glow/10 bg-card-grad px-4 py-4 transition hover:border-primary-glow/40 hover:bg-primary/10"
-                >
-                  <span className="h-2 w-2 rounded-full bg-primary-glow shadow-[0_0_12px_#60A5FA] transition group-hover:scale-150" />
-                  <span className="text-sm font-medium">{f}</span>
-                </motion.div>
+                <div key={f} className="flex items-center gap-3">
+                  <div className="h-5 w-5 flex items-center justify-center bg-primary rounded-full text-white shrink-0">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5"/></svg>
+                  </div>
+                  <span className="font-bold text-foreground text-sm uppercase">{f}</span>
+                </div>
               ))}
             </div>
-          </div>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- Engineering hero with arc mask ---------- */
+/* ---------- Engineering hero ---------- */
 
 function EngineeringSection() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const scale = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
-
   return (
-    <section ref={ref} className="relative h-[100vh] overflow-hidden">
-      {/* Image inside curved bottom mask */}
-      <div className="absolute inset-0 clip-wave-b">
-        <motion.img
-          style={{ scale }}
-          src={engineeringImg}
-          alt="Engineering"
-          className="h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/80 to-transparent" />
+    <section className="relative py-24 md:py-32 bg-secondary text-white overflow-hidden clip-angled">
+      <div className="absolute inset-0">
+        <img src={factoryWeldingImg} alt="Engineering" className="h-full w-full object-cover opacity-20 mix-blend-luminosity" />
       </div>
-
-      <GlowOrb className="right-10 top-20" color="#60A5FA" size={500} />
-
-      <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-end px-4 sm:px-6 md:px-8 pb-20 md:pb-40">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 text-center flex flex-col items-center">
         <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">
-            /// Engineering
-          </p>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black leading-[0.95]">
-            Manufacturing <br />
-            <span className="text-electric italic font-light">Excellence.</span>
-          </h2>
-          <p className="mt-8 max-w-xl text-muted-foreground">
-            At the core of MS Tech lies a commitment to manufacturing excellence, where precision
-            engineering meets innovative thinking. Our expertise in delivering reliable and
-            integrated industrial solutions enables us to support industries with products and
-            services that uphold superior quality, efficiency, and global standards.By combining
-            advanced technology, skilled expertise, and a dedication to continuous improvement, we
-            provide engineering solutions that drive industrial progress and deliver lasting value
-            across industries worldwide.
-          </p>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- About w/ overlapping glass card ---------- */
-
-function AboutSection() {
-  return (
-    <section id="about" className="relative bg-background py-20 md:py-40 overflow-hidden">
-      <GlowOrb className="left-1/2 top-10" color="#1E3A8A" size={600} />
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
-        <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">/// About Us</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black">
-            Our <span className="text-electric italic font-light">Story.</span>
-          </h2>
-        </Reveal>
-
-        <div className="relative mt-20">
-          {/* Background image with blob mask */}
-          <Reveal>
-            <div className="relative h-[480px] overflow-hidden clip-blob shadow-glow">
-              <img src={factoryImg} alt="Factory" className="h-full w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-tr from-background/80 via-transparent to-primary/30" />
-            </div>
-          </Reveal>
-
-          {/* Floating glass content card */}
-          <Reveal delay={0.2}>
-            <div className="relative -mt-32 ml-auto max-w-2xl rounded-[2rem] border border-primary-glow/20 bg-glass p-6 sm:p-10 shadow-card md:-mt-48">
-              <p className="text-lg leading-relaxed text-foreground/90">
-                MS TECH Group of Industries is a multi-disciplinary engineering organization with a
-                <span className="text-electric font-bold"> 28-year legacy</span> of delivering
-                integrated solutions across manufacturing, electrical, and high-tech sectors. Our
-                mission is to empower industries with reliable, innovative, and scalable systems.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-
-        <div className="mt-24 grid gap-8 md:grid-cols-2">
-          <Reveal delay={0.1}>
-            <div className="group relative overflow-hidden rounded-[2rem] border border-primary-glow/20 bg-card-grad p-6 sm:p-10 shadow-card transition hover:border-primary-glow/50">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-primary/20 blur-3xl" />
-              <p className="text-[10px] uppercase tracking-[0.4em] text-primary-glow">/// 01</p>
-              <h3 className="mt-3 font-display text-4xl sm:text-5xl font-black text-electric">Vision</h3>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                To be a globally recognized leader in industrial engineering, setting new benchmarks
-                in quality, innovation, and customer trust while delivering sustainable and
-                future-ready solutions. We aspire to drive industrial progress through advanced
-                technology, engineering excellence, and a commitment to reliability, creating
-                lasting value for industries worldwide. By fostering innovation and strong
-                partnerships, we aim to shape a smarter, more efficient, and sustainable future for
-                global engineering.
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={0.2}>
-            <div className="group relative overflow-hidden rounded-[2rem] border border-primary-glow/20 bg-card-grad p-6 sm:p-10 shadow-card transition hover:border-primary-glow/50 md:translate-y-12">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/20 blur-3xl" />
-              <p className="text-[10px] uppercase tracking-[0.4em] text-primary-glow">/// 02</p>
-              <h3 className="mt-3 font-display text-4xl sm:text-5xl font-black text-electric">Mission</h3>
-              <p className="mt-5 text-muted-foreground leading-relaxed">
-                To deliver world-class engineering products and services that effectively address
-                real industry challenges through innovation, precision, and technical excellence. We
-                are committed to providing efficient, sustainable, and safe solutions that enhance
-                industrial performance, reliability, and long-term growth. By embracing advanced
-                technologies, maintaining the highest standards of quality, and fostering strong
-                customer relationships, we strive to create lasting value and contribute to the
-                success of industries worldwide.
-              </p>
-            </div>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ---------- Services split ---------- */
-
-function ServicesSection() {
-  const services = [
-    "Oil & Gas Solutions",
-    "MS TECH Manufacturing",
-    "Cement Industry Automation",
-    "EPC Engineering & Project Consulting",
-    "MS TECH Engineering Studio",
-    "Civil Construction Services",
-    "Advanced Steel Sector Solutions",
-  ];
-  const segments = [
-    "High-Performance Heat Exchangers",
-    "Heavy & Custom Fabrications",
-    "Industrial Pipes & Insulation",
-    "Advanced Process Equipment",
-    "High-Capacity Pressure Vessels",
-    "Large-Scale Industrial Construction",
-    "Complete Plant Erection",
-  ];
-
-  return (
-    <section id="services" className="relative overflow-hidden py-20 md:py-40">
-      <GlowOrb className="-left-40 top-1/3" color="#2563EB" size={600} />
-
-      {/* Diagonal background image */}
-      <div className="absolute inset-y-0 right-0 w-2/3 clip-arc-r opacity-20">
-        <img src={factoryImg} alt="" className="h-full w-full object-cover" loading="lazy" />
-      </div>
-      <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/40" />
-
-      <div className="relative mx-auto grid max-w-7xl gap-10 sm:gap-20 px-4 sm:px-6 md:px-8 md:grid-cols-2">
-        <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">/// MS TECH</p>
-          <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95]">
-            Engineering
-            <br />
-            <span className="text-electric italic font-light">Services.</span>
-          </h2>
-          <ul className="mt-12 space-y-1">
-            {services.map((s, i) => (
-              <motion.li
-                key={s}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="group flex items-center gap-5 border-b border-primary-glow/10 py-4 text-base transition hover:border-primary-glow/50 hover:pl-3"
-              >
-                <span className="font-mono text-xs text-primary-glow/60">0{i + 1}</span>
-                <span className="font-medium">{s}</span>
-                <span className="ml-auto text-primary-glow opacity-0 transition group-hover:opacity-100">
-                  →
-                </span>
-              </motion.li>
-            ))}
-          </ul>
-        </Reveal>
-
-        <Reveal delay={0.2}>
-          <div className="mt-10 md:mt-0 md:translate-y-32">
-            <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">/// Our</p>
-            <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95]">
-              Business
-              <br />
-              <span className="text-electric italic font-light">Segments.</span>
-            </h2>
-            <div className="mt-12 grid grid-cols-1 gap-3">
-              {segments.map((s, i) => (
-                <motion.div
-                  key={s}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.06 }}
-                  className="group flex items-center gap-4 rounded-2xl border border-primary-glow/15 bg-glass px-5 py-4 transition hover:border-primary-glow/50 hover:bg-primary/10"
-                >
-                  <span className="h-1.5 w-6 rounded-full bg-primary-glow shadow-[0_0_10px_#60A5FA]" />
-                  <span className="font-medium">{s}</span>
-                </motion.div>
-              ))}
-            </div>
+          <div className="bg-primary h-20 w-20 flex items-center justify-center rounded-full mb-8 mx-auto cursor-pointer hover:scale-110 transition-transform shadow-[0_0_20px_rgba(230,57,70,0.5)]">
+             <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
           </div>
+          <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase mb-6">
+            Manufacturing Excellence.
+          </h2>
+          <p className="max-w-3xl text-gray-300 mx-auto leading-relaxed text-lg">
+            At the core of MS Tech lies a commitment to manufacturing excellence, where precision engineering meets innovative thinking. By combining advanced technology and skilled expertise, we provide engineering solutions that drive industrial progress.
+          </p>
         </Reveal>
       </div>
     </section>
   );
 }
 
-/* ---------- Estera (image-left blob, content-right) ---------- */
+
+
+/* ---------- Estera ---------- */
 
 function EsteraSection() {
   return (
-    <section id="estera" className="relative overflow-hidden py-20 md:py-40">
-      <GlowOrb className="-right-32 top-1/2" color="#2563EB" size={600} />
-
-      <div className="relative mx-auto grid max-w-7xl gap-10 sm:gap-16 px-4 sm:px-6 md:px-8 md:grid-cols-5 md:items-center">
-        <Reveal className="md:col-span-2">
-          <div className="relative">
-            <div className="absolute -inset-6 rounded-[3rem] bg-electric opacity-30 blur-3xl" />
-            <div className="relative h-[560px] overflow-hidden rounded-[3rem] border border-primary-glow/30 shadow-glow clip-arc-tl">
-              <img
-                src={electricalImg}
-                alt="Estera Electrical"
-                className="h-full w-full object-cover transition duration-700 hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-transparent to-transparent" />
-              <div className="absolute bottom-6 left-6 right-6 rounded-2xl border border-primary-glow/30 bg-glass p-4">
-                <p className="text-[10px] uppercase tracking-[0.4em] text-primary-glow">Division</p>
-                <p className="font-display text-2xl font-black">Estera Electrical</p>
-              </div>
+    <section id="estera" className="relative py-20 md:py-32 bg-secondary text-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-center">
+          <Reveal>
+            <div className="flex items-center gap-4 mb-4">
+              <span className="h-px w-12 bg-primary"></span>
+              <span className="text-primary font-bold tracking-widest uppercase text-sm">Division</span>
             </div>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2} className="mt-10 md:mt-0 md:col-span-3">
-          <p className="font-display text-2xl sm:text-3xl font-black text-electric">/// Estera</p>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95]">
-            Electrical Products <br />
-            <span className="text-electric italic font-light">Division.</span>
-          </h2>
-          <p className="mt-8 max-w-xl text-muted-foreground leading-relaxed">
-            A specialist division of MS TECH delivering robust electrical solutions — switchgear,
-            control panels, distribution systems and custom engineered products built for demanding
-            industrial environments.
-          </p>
-          <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {[
-              "Low & Medium Voltage Switchgear",
-              "Motor Control Centers (MCC)",
-              "Power Distribution Boards",
-              "Automation & Control Panels",
-              "Custom Engineered Solutions",
-              "Field Installation & Service",
-            ].map((s, i) => (
-              <motion.div
-                key={s}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.06 }}
-                className="flex items-center gap-3 rounded-xl border border-primary-glow/15 bg-glass px-4 py-3 text-sm"
-              >
-                <span className="font-mono text-xs text-primary-glow">⏵</span>
-                {s}
-              </motion.div>
-            ))}
-          </div>
-        </Reveal>
+            <h2 className="font-display text-4xl sm:text-5xl font-black leading-tight uppercase mb-6">
+              Estera Electrical <br />Products
+            </h2>
+            <p className="text-gray-300 leading-relaxed mb-8">
+              A specialist division of MS TECH delivering robust electrical solutions — switchgear, control panels, distribution systems and custom engineered products built for demanding industrial environments.
+            </p>
+            <ul className="space-y-4">
+              {[
+                "Low & Medium Voltage Switchgear",
+                "Motor Control Centers (MCC)",
+                "Power Distribution Boards",
+                "Automation & Control Panels"
+              ].map(item => (
+                <li key={item} className="flex items-center gap-4">
+                  <span className="text-primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z" fill="white"/></svg></span>
+                  <span className="font-bold uppercase text-sm tracking-wider">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal delay={0.2} className="relative">
+             <div className="relative h-[500px] border-l-8 border-primary">
+                <img src={electricalSwitchgearImg} alt="Estera Electrical Division" className="h-full w-full object-cover" />
+             </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- Hi-Tech (right hex/diagonal image) ---------- */
+/* ---------- Hi-Tech ---------- */
 
 function HiTechSection() {
   return (
-    <section id="hitech" className="relative overflow-hidden py-20 md:py-40">
-      <GlowOrb className="-left-32 top-1/3" color="#1E3A8A" size={600} />
-
-      <div className="relative mx-auto grid max-w-7xl gap-10 sm:gap-16 px-4 sm:px-6 md:px-8 md:grid-cols-5 md:items-center">
-        <Reveal className="order-2 md:order-1 md:col-span-3 mt-10 md:mt-0">
-          <p className="font-display text-2xl sm:text-3xl font-black text-electric">/// Hi-Tech</p>
-          <h2 className="mt-4 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95]">
-            Precision <br />
-            <span className="text-electric italic font-light">Engineering.</span>
-          </h2>
-          <p className="mt-8 max-w-xl text-muted-foreground leading-relaxed">
-            HI-TECH, the precision-engineering arm of MS TECH, develops advanced mechanical
-            assemblies, turbo systems, and high-performance components for automotive and heavy
-            industry clients.
-          </p>
-
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {[
-              { n: 28, s: "+", l: "Years" },
-              { n: 500, s: "+", l: "Projects" },
-              { n: 50, s: "+", l: "Partners" },
-              { n: 24, s: "/7", l: "Support" },
-            ].map((item, i) => (
-              <motion.div
-                key={item.l}
-                initial={{ opacity: 0, scale: 0.7, y: 30 }}
-                whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                whileHover={{ y: -6, scale: 1.04 }}
-                className="group relative overflow-hidden rounded-2xl border border-primary-glow/20 bg-glass p-5"
-              >
-                <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-primary/30 blur-2xl transition group-hover:bg-primary/60" />
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-primary-glow/20 to-transparent transition duration-700 group-hover:translate-x-full"
-                />
-                <div className="relative font-display text-3xl font-black text-electric">
-                  <CountUp to={item.n} suffix={item.s} />
-                </div>
-                <div className="relative text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                  {item.l}
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.2} className="order-1 md:order-2 md:col-span-2">
-          <TiltCard className="relative">
-            <div className="absolute -inset-6 rounded-[3rem] bg-electric opacity-30 blur-3xl animate-gradient-shift" />
-            <div className="relative h-[560px] overflow-hidden border border-primary-glow/30 shadow-glow clip-hex">
-              <motion.img
-                src={hitechImg}
-                alt="Hi-Tech"
-                initial={{ scale: 1.3 }}
-                whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                className="h-full w-full object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-bl from-primary/20 via-transparent to-background/50" />
+    <section id="hitech" className="relative py-20 md:py-32 bg-white">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-center">
+          <Reveal className="relative order-2 md:order-1">
+             <div className="relative h-[500px] border-r-8 border-primary">
+                <img src={mechanicalImg} alt="Hi-Tech" className="h-full w-full object-cover" />
+             </div>
+          </Reveal>
+          <Reveal delay={0.2} className="order-1 md:order-2">
+            <div className="flex items-center gap-4 mb-4">
+              <span className="h-px w-12 bg-primary"></span>
+              <span className="text-primary font-bold tracking-widest uppercase text-sm">Hi-Tech</span>
             </div>
-            {/* Pulsing accent */}
-            <div className="absolute -bottom-6 -left-6 h-24 w-24">
-              <span className="absolute inset-0 rounded-full border border-primary-glow/40 bg-glass shadow-glow" />
-              <span className="absolute inset-0 rounded-full border border-primary-glow/60 animate-pulse-ring" />
+            <h2 className="font-display text-4xl sm:text-5xl font-black leading-tight uppercase mb-6 text-foreground">
+              Precision <br />Engineering
+            </h2>
+            <p className="text-muted-foreground leading-relaxed mb-8">
+              HI-TECH, the precision-engineering arm of MS TECH, develops advanced mechanical assemblies, turbo systems, and high-performance components for automotive and heavy industry clients.
+            </p>
+            <div className="grid grid-cols-2 gap-6">
+              {[
+                { n: 28, s: "+", l: "Years" },
+                { n: 500, s: "+", l: "Projects" },
+                { n: 50, s: "+", l: "Partners" },
+                { n: 24, s: "/7", l: "Support" },
+              ].map(item => (
+                <div key={item.l} className="bg-muted p-6 border-l-4 border-primary">
+                   <div className="font-display text-3xl font-black text-foreground">
+                     <CountUp to={item.n} suffix={item.s} />
+                   </div>
+                   <div className="text-xs uppercase tracking-widest font-bold text-gray-500 mt-2">{item.l}</div>
+                </div>
+              ))}
             </div>
-          </TiltCard>
-        </Reveal>
+          </Reveal>
+        </div>
       </div>
     </section>
   );
 }
 
-/* ---------- Product Range with parallax glass ---------- */
+/* ---------- Product Range ---------- */
 
 function ProductRange() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-80, 80]);
-
   const products = [
-    "Heat Exchangers",
-    "Pressure Vessels",
-    "Storage Tanks",
-    "Reactors",
-    "Columns & Towers",
-    "Heavy Fabrications",
-    "Piping Systems",
-    "Insulation",
-    "Switchgear Panels",
-    "Control Panels",
-    "MCC Panels",
-    "PDB Panels",
-    "Automation Systems",
-    "Turbochargers",
-    "Mechanical Assemblies",
-    "Process Skids",
-    "Industrial Boilers",
-    "Air Receivers",
-    "Silos & Hoppers",
-    "Steel Structures",
-    "EPC Services",
-    "Plant Erection",
-    "Civil Works",
-    "Maintenance Contracts",
+    "Heat Exchangers", "Pressure Vessels", "Storage Tanks", "Reactors",
+    "Columns & Towers", "Heavy Fabrications", "Piping Systems", "Insulation",
+    "Switchgear Panels", "Control Panels", "MCC Panels", "PDB Panels",
+    "Automation Systems", "Turbochargers", "Mechanical Assemblies", "Process Skids",
+    "Industrial Boilers", "Air Receivers", "Silos & Hoppers", "Steel Structures",
+    "EPC Services", "Plant Erection", "Civil Works", "Maintenance Contracts",
   ];
 
   return (
-    <section id="products" ref={ref} className="relative min-h-screen overflow-hidden">
-      <motion.div style={{ y }} className="absolute inset-0">
-        <img
-          src={productRangeImg}
-          alt=""
-          className="h-[120%] w-full object-cover opacity-50"
-          loading="lazy"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/60 to-background" />
-      </motion.div>
-
-      <GlowOrb className="left-10 top-1/4" color="#2563EB" size={500} />
-      <GlowOrb className="right-10 bottom-1/4" color="#60A5FA" size={400} />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 md:px-8 py-20 md:py-40">
-        <Reveal>
-          <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">/// Catalogue</p>
-          <h2 className="mt-3 font-display text-5xl sm:text-6xl md:text-7xl lg:text-[9rem] xl:text-[12rem] font-black leading-[0.85]">
-            Product
-            <br />
-            <span className="text-electric italic font-light">Range.</span>
-          </h2>
-        </Reveal>
-
-        {/* Glass overlay grid */}
-        <Reveal delay={0.2}>
-          <div className="mt-12 sm:mt-20 rounded-[2.5rem] border border-primary-glow/20 bg-glass p-6 sm:p-10 shadow-card">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4 md:grid-cols-4">
-              {products.map((p, i) => (
-                <motion.div
-                  key={p}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.025, duration: 0.5 }}
-                  className="group flex items-center gap-3 border-b border-primary-glow/10 py-3 text-sm text-muted-foreground transition hover:border-primary-glow/40 hover:text-foreground"
-                >
-                  <span className="font-mono text-[10px] text-primary-glow/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span>{p}</span>
-                  <span className="ml-auto text-primary-glow opacity-0 transition group-hover:opacity-100">
-                    →
-                  </span>
-                </motion.div>
-              ))}
-            </div>
+    <section id="products" className="relative py-20 md:py-32 bg-muted">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8">
+        <div className="text-center mb-16">
+          <div className="flex items-center justify-center gap-4 mb-4">
+             <span className="h-px w-12 bg-primary"></span>
+             <span className="text-primary font-bold tracking-widest uppercase text-sm">Catalogue</span>
+             <span className="h-px w-12 bg-primary"></span>
           </div>
-        </Reveal>
+          <h2 className="font-display text-4xl sm:text-5xl font-black uppercase text-foreground">Product Range</h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+          {products.map((p, i) => (
+             <Reveal key={p} delay={(i % 4) * 0.05}>
+                <div className="bg-white p-4 flex items-center justify-between border-b-2 border-transparent hover:border-primary transition-colors cursor-default shadow-sm">
+                   <span className="font-bold text-sm uppercase text-foreground">{p}</span>
+                   <span className="text-gray-300">
+                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                   </span>
+                </div>
+             </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
 }
 
+function GroupCompaniesSection() {
+  const companies = [
+    { 
+      title: "SM Tech", 
+      desc: "Delivering core industrial solutions and comprehensive EPC services with a focus on sustainable infrastructure development. We handle end-to-end project management from conceptualization to full-scale commissioning.",
+      img: factoryWeldingImg,
+      span: "md:col-span-2 md:row-span-2"
+    },
+    { 
+      title: "HI-TECH Fiber Industries", 
+      desc: "Specializing in the advanced manufacturing of high-strength fiber and composite materials. Our facilities produce lightweight, durable components critical for the heavy machinery sectors.",
+      img: hitechImg,
+      span: "md:col-span-1 md:row-span-1"
+    },
+    { 
+      title: "MS Tech Engineering Company", 
+      desc: "The backbone of our precision engineering. We design and construct massive pressure vessels, heat exchangers, and complex steel architectures to global industrial standards.",
+      img: engineeringImg,
+      span: "md:col-span-1 md:row-span-1"
+    },
+    { 
+      title: "UK Engineering & Powder Coating", 
+      desc: "Providing premium surface finishing, industrial-grade powder coating, and anti-corrosion treatments to ensure heavy equipment withstands the harshest environments.",
+      img: powderCoatingImg,
+      span: "md:col-span-2 md:row-span-1"
+    },
+    { 
+      title: "SM Tech Packing & Forwarding", 
+      desc: "Offering secure, robust logistics and industrial packaging solutions for the safe global forwarding of heavy machinery and delicate engineering components.",
+      img: industrialPackingImg,
+      span: "md:col-span-1 md:row-span-1"
+    },
+    { 
+      title: "SM Tech Laser Industries", 
+      desc: "Harnessing cutting-edge technology for high-precision laser cutting, CNC machining, and advanced metal fabrication required for intricate industrial parts.",
+      img: laserCuttingImg,
+      span: "md:col-span-1 md:row-span-1"
+    },
+    { 
+      title: "Solar Division", 
+      desc: "Driving the transition to renewable energy with comprehensive solar infrastructure. We design and install large-scale industrial solar power plants.",
+      img: solarFarmImg,
+      span: "md:col-span-2 md:row-span-1"
+    },
+  ];
+
+  return (
+    <section className="relative py-20 md:py-32 bg-black text-white">
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-black to-black opacity-50" />
+      
+      <div className="relative mx-auto max-w-[1400px] px-4 sm:px-6 md:px-8">
+        <div className="text-center mb-20">
+          <Reveal>
+            <div className="flex flex-col items-center justify-center gap-2 mb-4">
+               <span className="text-primary font-bold tracking-widest uppercase text-sm">Our Ecosystem</span>
+               <span className="h-0.5 w-12 bg-primary"></span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight">
+              MS Tech Group of Industries
+            </h2>
+          </Reveal>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[300px] gap-4">
+          {companies.map((company, i) => (
+            <Reveal 
+              key={company.title} 
+              delay={i * 0.1} 
+              className={`group relative overflow-hidden rounded-2xl ${company.span}`}
+            >
+              <div className="absolute inset-0">
+                <img 
+                  src={company.img} 
+                  alt={company.title} 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity duration-300 group-hover:opacity-90" />
+              </div>
+              
+              <div className="absolute inset-0 p-8 flex flex-col justify-end">
+                <div className="transform transition-transform duration-500 translate-y-8 group-hover:translate-y-0">
+                  <h3 className="font-display text-2xl md:text-3xl font-black text-white mb-3">
+                    {company.title}
+                  </h3>
+                  <div className="h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4">
+                    <p className="text-gray-300 text-sm leading-relaxed mb-4">
+                      {company.desc}
+                    </p>
+                    <a href="#" className="inline-flex items-center gap-2 text-primary font-bold uppercase text-xs tracking-widest hover:text-white transition-colors">
+                      Learn More <ArrowRight size={14} />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Index() {
   return (
-    <main className="bg-background text-foreground">
+    <main className="bg-background text-foreground font-body">
       <ScrollProgress />
       <Hero />
       <BeyondSection />
-      <Marquee
-        items={[
-          "Engineering Excellence",
-          "Beyond Expectations",
-          "28 Years Strong",
-          "Industrial Precision",
-          "Trusted Worldwide",
-        ]}
-      />
+      <GroupCompaniesSection />
       <EngineeringSection />
-      <AboutSection />
-      <ServicesSection />
-      <Marquee
-        items={[
-          "Heat Exchangers",
-          "Pressure Vessels",
-          "Switchgear",
-          "Turbochargers",
-          "EPC Services",
-          "Plant Erection",
-        ]}
-      />
       <EsteraSection />
       <HiTechSection />
-      <ProductRange />
+      <ProductRange /> 
     </main>
   );
 }

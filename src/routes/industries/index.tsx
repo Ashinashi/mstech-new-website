@@ -1,10 +1,15 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { Cpu } from "lucide-react";
 
-import engineeringImg from "@/assets/engineering.jpg";
-import electricalImg from "@/assets/electrical.jpg";
-import factoryImg from "@/assets/factory.jpg";
-import hitechImg from "@/assets/hitech.jpg";
+import engineeringImg from "@/assets/oil_and_gas.png";
+import electricalImg from "@/assets/construction_site.png";
+import factoryImg from "@/assets/about_worker.png";
+import hitechImg from "@/assets/mechanical_factory.png";
+import powderCoatingImg from "@/assets/powder_coating.png";
+import industrialPackingImg from "@/assets/industrial_packing.png";
+import laserCuttingImg from "@/assets/laser_cutting.png";
+import solarFarmImg from "@/assets/solar_farm.png";
 
 export const Route = createFileRoute("/industries/")({
   component: ServicesPage,
@@ -13,33 +18,47 @@ export const Route = createFileRoute("/industries/")({
 function ServicesPage() {
   const services = [
     {
-      title: "MS TECH",
-      description:
-        "Industrial engineering, EPC solutions, fabrication and construction services.",
-      image: engineeringImg,
-      link: "/industries/mstech",
-    },
-    {
-      title: "ESTHERA",
-      description:
-        "Advanced electrical systems, switchgear and automation solutions.",
-      image: electricalImg,
-      link: "/industries/esthera",
-    },
-    {
-      title: "SM TECH",
-      description:
-        "Mechanical systems, heavy fabrication and industrial manufacturing.",
+      title: "SM Tech",
+      description: "Delivering core industrial solutions and comprehensive EPC services with a focus on sustainable infrastructure development.",
       image: factoryImg,
       link: "/industries/smtech",
     },
     {
-      title: "HI TECH",
-      description:
-        "Precision engineering, turbo systems and advanced mechanical assemblies.",
+      title: "HI-TECH Fiber Industries",
+      description: "Specializing in the advanced manufacturing of high-strength fiber and composite materials critical for heavy machinery.",
       image: hitechImg,
       link: "/industries/hitech",
     },
+    {
+      title: "MS Tech Engineering Company",
+      description: "The backbone of our precision engineering. We design and construct massive pressure vessels and complex steel architectures.",
+      image: engineeringImg,
+      link: "/industries/mstech",
+    },
+    {
+      title: "UK Engineering & Powder Coating",
+      description: "Providing premium surface finishing, industrial-grade powder coating, and anti-corrosion treatments.",
+      image: powderCoatingImg,
+      link: "/industries/uk-engineering",
+    },
+    {
+      title: "SM Tech Packing & Forwarding",
+      description: "Offering secure, robust logistics and industrial packaging solutions for the safe global forwarding of heavy machinery.",
+      image: industrialPackingImg,
+      link: "/industries/packing",
+    },
+    {
+      title: "SM Tech Laser Industries",
+      description: "Harnessing cutting-edge technology for high-precision laser cutting, CNC machining, and advanced metal fabrication.",
+      image: laserCuttingImg,
+      link: "/industries/laser",
+    },
+    {
+      title: "Solar Division",
+      description: "Driving the transition to renewable energy with comprehensive solar infrastructure. We design and install large-scale industrial solar plants.",
+      image: solarFarmImg,
+      link: "/industries/solar",
+    }
   ];
 
   return (
@@ -98,7 +117,7 @@ function ServicesPage() {
                   />
 
                   {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
 
                   {/* Glow */}
                   <div className="absolute -bottom-10 left-1/2 h-40 w-40 -translate-x-1/2 rounded-full bg-primary/30 blur-3xl opacity-0 transition duration-700 group-hover:opacity-100" />

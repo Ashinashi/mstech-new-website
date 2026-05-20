@@ -29,7 +29,7 @@ export const ScrollProgress = () => {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-gradient-to-r from-primary-deep via-primary to-primary-glow shadow-[0_0_20px_#60A5FA]"
+      className="fixed left-0 top-0 z-[60] h-[3px] w-full origin-left bg-gradient-to-r from-primary-deep via-primary to-accent shadow-[0_0_20px_#E63946]"
     />
   );
 };
@@ -116,15 +116,15 @@ export const TiltCard = ({
 };
 
 export const Marquee = ({ items }: { items: string[] }) => (
-  <div className="relative overflow-hidden border-y border-primary-glow/15 bg-card-grad py-6">
+  <div className="relative overflow-hidden border-y border-border bg-muted py-6">
     <div className="flex animate-marquee whitespace-nowrap">
       {[...items, ...items].map((it, i) => (
         <span
           key={i}
-          className="mx-10 inline-flex items-center gap-6 font-display text-2xl font-black uppercase tracking-widest md:text-4xl"
+          className="mx-10 inline-flex items-center gap-6 font-display text-2xl font-black uppercase tracking-widest md:text-4xl text-foreground"
         >
-          <span className="text-electric italic font-light">{it}</span>
-          <span className="h-2 w-2 rounded-full bg-primary-glow shadow-[0_0_18px_#60A5FA]" />
+          <span>{it}</span>
+          <span className="h-2 w-2 rounded-full bg-primary" />
         </span>
       ))}
     </div>
@@ -133,7 +133,7 @@ export const Marquee = ({ items }: { items: string[] }) => (
 
 export const GlowOrb = ({
   className = "",
-  color = "#2563EB",
+  color = "rgba(230,57,70,0.5)",
   size = 600,
 }: {
   className?: string;
@@ -160,9 +160,9 @@ export const CurvedDivider = ({ flip = false }: { flip?: boolean }) => (
     >
       <defs>
         <linearGradient id="cdg" x1="0" x2="1">
-          <stop offset="0%" stopColor="#0F172A" />
-          <stop offset="50%" stopColor="#1E3A8A" stopOpacity="0.6" />
-          <stop offset="100%" stopColor="#0F172A" />
+          <stop offset="0%" stopColor="#1A1A1A" />
+          <stop offset="50%" stopColor="#E63946" stopOpacity="0.6" />
+          <stop offset="100%" stopColor="#1A1A1A" />
         </linearGradient>
       </defs>
       <path d="M0,40 Q360,100 720,50 T1440,40 L1440,100 L0,100 Z" fill="url(#cdg)" />

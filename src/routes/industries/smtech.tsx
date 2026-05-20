@@ -1,224 +1,181 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { motion } from "framer-motion";
-import { CountUp, TiltCard } from "@/components/ui/animations";
-
-import factoryImg from "@/assets/factory.jpg";
+import { Reveal } from "@/components/ui/animations";
+import { Cpu, Wrench, ShieldCheck, Settings, ChevronRight } from "lucide-react";
 
 export const Route = createFileRoute("/industries/smtech")({
   component: SMTechPage,
 });
 
 function SMTechPage() {
-  const services = [
-    "Heavy Fabrication",
-    "Steel Structures",
-    "Industrial Manufacturing",
-    "Pressure Vessel Fabrication",
-    "Storage Tank Systems",
-    "Piping & Insulation",
-    "Plant Construction",
-    "Industrial Maintenance",
+  const stats = [
+    { label: "Machining Tolerance", value: "±0.005 mm" },
+    { label: "CNC Production Line", value: "5-Axis High Speed" },
+    { label: "Facility Footprint", value: "14,500 m²" },
+    { label: "Yearly Cast Output", value: "12,000+ Tons" },
+  ];
+
+  const capabilities = [
+    {
+      icon: <Cpu className="w-6 h-6 text-cyan-400" />,
+      title: "5-Axis CNC Machining",
+      desc: "Ultra-precision turning and milling for aerospace, automotive, and heavy machinery components with microscopic tolerance controls.",
+    },
+    {
+      icon: <Wrench className="w-6 h-6 text-cyan-400" />,
+      title: "Heavy Mechanical Assembly",
+      desc: "Complete structural assembly of massive industrial equipment, industrial gearboxes, and large-scale plant systems.",
+    },
+    {
+      icon: <Settings className="w-6 h-6 text-cyan-400" />,
+      title: "Custom Rotors & Lathe Work",
+      desc: "Large-diameter lathe operations, surface treatments, and dynamic balancing of high-speed industrial turbine rotors.",
+    },
+    {
+      icon: <ShieldCheck className="w-6 h-6 text-cyan-400" />,
+      title: "NDT Quality Assurance",
+      desc: "Rigorous Non-Destructive Testing, including ultrasonic testing, magnetic particle analysis, and coordinate measuring machines (CMM).",
+    },
+  ];
+
+  const steps = [
+    { num: "01", step: "CAD/CAM Integration", detail: "Translating engineering specifications into optimal toolpath designs." },
+    { num: "02", step: "Raw Material Profiling", detail: "Ultrasonic testing of high-grade alloy materials to eliminate internal defects." },
+    { num: "03", step: "Precision Fabricating", detail: "Executing multi-axis machining sequences and high-strength welding operations." },
+    { num: "04", step: "Laser Metrology & Testing", detail: "Final laser coordinate validation before dispatching to the client." },
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      {/* HERO SECTION */}
-      <section className="relative h-[90vh] overflow-hidden">
-        <img
-          src={factoryImg}
-          alt="SM TECH"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+    <main className="min-h-screen bg-[#0a0f18] text-[#e2e8f0] pt-32 pb-24 overflow-hidden relative">
+      {/* CAD Grid Overlay Effect */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-[0.07] pointer-events-none" />
+      
+      {/* Ambient Technical Glow */}
+      <div className="absolute top-1/4 left-1/3 w-[800px] h-[800px] bg-cyan-500/5 rounded-full blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-10 right-10 w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none -z-10" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/20" />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 md:px-8 relative z-10">
+        
+        {/* Breadcrumb / Category */}
+        <Reveal>
+          <div className="flex items-center gap-2 mb-6 font-mono text-xs uppercase tracking-widest text-cyan-400">
+            <span>Industries</span>
+            <ChevronRight className="w-3.5 h-3.5" />
+            <span className="text-gray-400">SM Tech Mechanical</span>
+          </div>
+        </Reveal>
 
-        <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col justify-center px-8">
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-[10px] uppercase tracking-[0.5em] text-primary-glow"
-          >
-            /// Manufacturing Division
-          </motion.p>
+        {/* Hero Section with Cad Blueprint aesthetic */}
+        <div className="grid lg:grid-cols-12 gap-12 items-center mb-28">
+          
+          <div className="lg:col-span-7 space-y-8">
+            <Reveal>
+              <h1 className="font-display text-5xl sm:text-7xl font-black uppercase tracking-tighter leading-none text-white">
+                SM TECH <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">
+                  MECHANICAL.
+                </span>
+              </h1>
+              <p className="mt-6 text-lg sm:text-xl text-gray-400 font-light leading-relaxed max-w-2xl">
+                Driving industrial engineering through absolute mechanical precision. From high-tolerance custom tooling to massive assembly components, we manufacture the core systems that move the global economy.
+              </p>
+            </Reveal>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mt-6 font-display text-6xl font-black leading-[0.9] md:text-8xl"
-          >
-            SM TECH <br />
-            <span className="text-electric italic font-light">
-              Manufacturing.
-            </span>
-          </motion.h1>
+            {/* Technical Stats Table */}
+            <Reveal delay={0.15}>
+              <div className="grid grid-cols-2 gap-4 border-t border-b border-slate-800 py-8 font-mono">
+                {stats.map((stat) => (
+                  <div key={stat.label} className="space-y-1">
+                    <span className="text-xs text-slate-500 uppercase tracking-wider">{stat.label}</span>
+                    <span className="block text-xl sm:text-2xl font-bold text-white tracking-tight">{stat.value}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+          </div>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mt-8 max-w-2xl text-lg leading-relaxed text-gray-300"
-          >
-            SM TECH is the industrial manufacturing and fabrication
-            division of MS TECH Group delivering durable, precision-built
-            engineering products and large-scale industrial solutions.
-          </motion.p>
+          {/* Technical Drawing Framed Unsplash Image */}
+          <div className="lg:col-span-5 relative">
+            <Reveal delay={0.3}>
+              <div className="relative border border-cyan-500/20 p-4 bg-slate-900/40 backdrop-blur-md rounded-2xl">
+                {/* CAD corner marks */}
+                <div className="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-cyan-400/50" />
+                <div className="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-cyan-400/50" />
+                <div className="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-cyan-400/50" />
+                <div className="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-cyan-400/50" />
+                
+                <div className="overflow-hidden rounded-lg aspect-[4/3] relative group">
+                  <img
+                    src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80"
+                    alt="SM Tech CNC Machining Station"
+                    className="w-full h-full object-cover grayscale brightness-90 group-hover:grayscale-0 transition-all duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-cyan-950/20 mix-blend-overlay" />
+                </div>
+              </div>
+            </Reveal>
+          </div>
+
         </div>
-      </section>
 
-      {/* ABOUT SECTION */}
-      <section className="py-32">
-        <div className="mx-auto grid max-w-7xl gap-20 px-8 md:grid-cols-2">
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
-            <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">
-              /// About SM TECH
-            </p>
+        {/* Capabilities Grid */}
+        <div className="mb-28">
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+              <h2 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-tight">
+                Engineering Capabilities
+              </h2>
+              <div className="h-1 w-20 bg-cyan-400 mx-auto rounded-full" />
+              <p className="text-gray-400">
+                Operating high-spec machining hubs outfitted with advanced robotic equipment to meet cleanroom standards and heavy-industry certifications.
+              </p>
+            </div>
+          </Reveal>
 
-            <h2 className="mt-4 font-display text-5xl font-black md:text-6xl">
-              Industrial <br />
-              <span className="text-electric italic font-light">
-                Manufacturing.
-              </span>
-            </h2>
-
-            <p className="mt-8 leading-relaxed text-muted-foreground">
-              SM TECH specializes in heavy fabrication, steel structures
-              and industrial manufacturing solutions designed for
-              high-performance industrial environments.
-            </p>
-
-            <p className="mt-6 leading-relaxed text-muted-foreground">
-              Combining modern manufacturing technologies with skilled
-              engineering expertise, we deliver reliable and scalable
-              industrial systems that meet international quality
-              standards and customer expectations.
-            </p>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            className="overflow-hidden rounded-[2rem] border border-primary-glow/20"
-          >
-            <img
-              src={factoryImg}
-              alt="SM TECH Manufacturing"
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
-        </div>
-      </section>
-
-      {/* SERVICES */}
-      <section className="bg-card-grad py-32">
-        <div className="mx-auto max-w-7xl px-8">
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-[10px] uppercase tracking-[0.5em] text-primary-glow"
-          >
-            /// Our Expertise
-          </motion.p>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mt-4 font-display text-5xl font-black md:text-7xl"
-          >
-            Manufacturing <span className="text-electric italic font-light">Solutions.</span>
-          </motion.h2>
-
-          <div className="mt-20 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {services.map((service, i) => (
-              <motion.div
-                key={service}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                whileHover={{ y: -8 }}
-                className="rounded-2xl border border-primary-glow/20 bg-glass p-6 shadow-card"
-              >
-                <div className="mb-4 h-2 w-12 rounded-full bg-primary-glow" />
-
-                <h3 className="font-display text-2xl font-black">
-                  {service}
-                </h3>
-
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  High-quality industrial manufacturing solutions built
-                  with precision, strength and long-term reliability.
-                </p>
-              </motion.div>
+          <div className="grid md:grid-cols-2 gap-8">
+            {capabilities.map((cap, idx) => (
+              <Reveal key={cap.title} delay={idx * 0.1}>
+                <div className="bg-slate-900/30 border border-slate-800 hover:border-cyan-500/40 p-8 rounded-2xl hover:shadow-[0_0_30px_rgba(34,211,238,0.05)] transition-all duration-300 h-full flex gap-6">
+                  <div className="w-12 h-12 shrink-0 bg-cyan-500/10 border border-cyan-500/20 rounded-xl flex items-center justify-center">
+                    {cap.icon}
+                  </div>
+                  <div className="space-y-3">
+                    <h3 className="text-xl font-bold uppercase text-white tracking-tight">{cap.title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">{cap.desc}</p>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
-      </section>
 
-      {/* STATS */}
-      <section className="py-32">
-        <div className="mx-auto grid max-w-6xl gap-8 px-8 md:grid-cols-4">
-          {[
-            [28, "+", "Years Experience"],
-            [400, "+", "Projects Delivered"],
-            [80, "+", "Industrial Clients"],
-            [24, "/7", "Technical Assistance"],
-          ].map(([num, suffix, text], i) => (
-            <motion.div
-              key={text as string}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-            >
-              <TiltCard className="h-full rounded-[2rem] border border-primary-glow/20 bg-glass p-10 text-center shadow-card">
-                <h3 className="font-display text-5xl font-black text-electric">
-                  <CountUp to={num as number} suffix={suffix as string} />
-                </h3>
+        {/* Workflow Timeline */}
+        <div>
+          <Reveal>
+            <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
+              <h2 className="font-display text-3xl sm:text-4xl font-black uppercase text-white tracking-tight">
+                Our Production Cycle
+              </h2>
+              <div className="h-1 w-20 bg-cyan-400 mx-auto rounded-full" />
+              <p className="text-gray-400">
+                Every project runs through a verified sequence of engineering checks, assuring complete structural integrity and standard compliance.
+              </p>
+            </div>
+          </Reveal>
 
-                <p className="mt-4 text-sm uppercase tracking-[0.3em] text-muted-foreground">
-                  {text as string}
-                </p>
-              </TiltCard>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* CTA SECTION */}
-      <section className="pb-32">
-        <div className="mx-auto max-w-5xl px-8">
-          <div className="rounded-[3rem] border border-primary-glow/20 bg-glass px-10 py-20 text-center shadow-card">
-            <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">
-              /// Build With Strength
-            </p>
-
-            <h2 className="mt-6 font-display text-5xl font-black md:text-6xl">
-              Manufacturing With <br />
-              <span className="text-electric italic font-light">
-                Precision.
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-8 max-w-2xl leading-relaxed text-muted-foreground">
-              Partner with SM TECH for industrial manufacturing,
-              fabrication and engineering solutions designed to power
-              modern industries with strength and reliability.
-            </p>
-
-            <button className="mt-10 rounded-full border border-primary-glow/30 bg-primary px-8 py-4 text-sm font-semibold uppercase tracking-[0.3em] text-white transition hover:scale-105 hover:bg-primary-glow">
-              Contact SM TECH
-            </button>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 font-mono">
+            {steps.map((st, idx) => (
+              <Reveal key={st.num} delay={idx * 0.15}>
+                <div className="bg-slate-900/20 border-t-2 border-slate-800 hover:border-cyan-400 p-6 space-y-4 rounded-b-xl transition-all duration-300">
+                  <span className="text-3xl font-black text-cyan-500/30 block">{st.num}</span>
+                  <h4 className="text-lg font-bold text-white uppercase">{st.step}</h4>
+                  <p className="text-gray-400 font-sans text-xs leading-relaxed">{st.detail}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
-      </section>
+
+      </div>
     </main>
   );
 }

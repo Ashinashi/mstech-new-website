@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
+import { Youtube, Twitter, Facebook, Instagram } from "lucide-react";
 import { Reveal, GlowOrb } from "@/components/ui/animations";
 
 export const Route = createFileRoute("/contact")({
@@ -9,9 +10,6 @@ export const Route = createFileRoute("/contact")({
 function ContactPage() {
   return (
     <main className="relative min-h-screen overflow-hidden bg-background px-8 pt-48 pb-24 text-foreground">
-      <GlowOrb className="-left-40 top-20" color="#2563EB" size={800} />
-      <GlowOrb className="-right-40 bottom-20" color="#60A5FA" size={600} />
-
       <div className="relative mx-auto max-w-7xl">
         <Reveal>
           <p className="text-[10px] uppercase tracking-[0.5em] text-primary-glow">/// Get in touch</p>
@@ -36,7 +34,7 @@ function ContactPage() {
                     <input
                       type="text"
                       className="w-full rounded-xl border border-primary-glow/20 bg-background/50 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary-glow focus:bg-background/80"
-                      placeholder="John"
+                      placeholder="Enter your first name"
                     />
                   </div>
                   <div className="space-y-2">
@@ -44,7 +42,7 @@ function ContactPage() {
                     <input
                       type="text"
                       className="w-full rounded-xl border border-primary-glow/20 bg-background/50 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary-glow focus:bg-background/80"
-                      placeholder="Doe"
+                      placeholder="Enter your last name"
                     />
                   </div>
                 </div>
@@ -53,7 +51,7 @@ function ContactPage() {
                   <input
                     type="email"
                     className="w-full rounded-xl border border-primary-glow/20 bg-background/50 px-4 py-3 text-sm text-foreground outline-none transition focus:border-primary-glow focus:bg-background/80"
-                    placeholder="john@example.com"
+                    placeholder="Enter your email address"
                   />
                 </div>
                 <div className="space-y-2">
@@ -75,7 +73,7 @@ function ContactPage() {
                 <motion.button
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="w-full rounded-xl bg-gradient-to-r from-primary-deep to-primary-glow px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition hover:shadow-[0_0_30px_rgba(96,165,250,0.6)]"
+                  className="w-full rounded-xl bg-gradient-to-r from-primary-deep to-primary px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-white transition hover:opacity-90"
                 >
                   Send Message
                 </motion.button>
@@ -89,8 +87,9 @@ function ContactPage() {
               <p className="text-[10px] uppercase tracking-[0.3em] text-primary-glow">Global Headquarters</p>
               <h4 className="mt-2 text-2xl font-bold">MS TECH GROUP</h4>
               <p className="mt-4 text-muted-foreground leading-relaxed">
-                Plot No. 42, Industrial Area, Phase II<br />
-                City, State, Country - 123456
+                VII/100-C, Jaihind Nagar, Meprathupady, Near Tank City<br />
+                Valayanchirangara P.O., Perumbavoor – 683 556<br />
+                Dist. Ernakulam (Kerala) India
               </p>
             </div>
             
@@ -100,26 +99,26 @@ function ContactPage() {
               <p className="text-[10px] uppercase tracking-[0.3em] text-primary-glow">Contact Details</p>
               <div className="mt-4 space-y-4">
                 <div className="group flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-primary-glow/20 bg-glass text-primary-glow transition group-hover:border-primary-glow/60 group-hover:shadow-[0_0_15px_rgba(96,165,250,0.3)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-glass text-primary transition group-hover:border-primary">
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
                   </div>
                   <div>
                     <p className="text-sm font-medium">Email Us</p>
-                    <p className="text-sm text-muted-foreground">info@mstech-group.com</p>
+                    <p className="text-sm text-muted-foreground">operations@mstechengineering.com</p>
                   </div>
                 </div>
 
                 <div className="group flex items-center gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-primary-glow/20 bg-glass text-primary-glow transition group-hover:border-primary-glow/60 group-hover:shadow-[0_0_15px_rgba(96,165,250,0.3)]">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-glass text-primary transition group-hover:border-primary">
                     <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                     </svg>
                   </div>
                   <div>
                     <p className="text-sm font-medium">Call Us</p>
-                    <p className="text-sm text-muted-foreground">+91 98765 43210</p>
+                    <p className="text-sm text-muted-foreground">+91 86060 92682</p>
                   </div>
                 </div>
               </div>
@@ -130,13 +129,25 @@ function ContactPage() {
             <div>
               <p className="text-[10px] uppercase tracking-[0.3em] text-primary-glow">Follow Us</p>
               <div className="mt-4 flex gap-4">
-                {["LinkedIn", "Twitter", "Facebook"].map((social) => (
+                {[
+                  { id: "YouTube", icon: (
+                    <svg viewBox="0 0 24 24" className="w-5 h-5" fill="#FF0000">
+                      <path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.518 3.545 12 3.545 12 3.545s-7.518 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.87.507 9.388.507 9.388.507s7.518 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837z" />
+                      <polygon points="9.545 15.568 15.818 12 9.545 8.432" fill="#FFFFFF" />
+                    </svg>
+                  ), href: "https://www.youtube.com/@MSTechIndia-t3z" },
+                  { id: "Twitter", icon: <Twitter size={20} color="#1DA1F2" fill="#1DA1F2" />, href: "#" },
+                  { id: "Facebook", icon: <Facebook size={20} color="#1877F2" fill="#1877F2" />, href: "https://www.facebook.com/profile.php?id=61588607604437" },
+                  { id: "Instagram", icon: <Instagram size={20} color="#E4405F" />, href: "https://www.instagram.com/mstechengineering_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" }
+                ].map((social) => (
                   <a
-                    key={social}
-                    href="#"
-                    className="flex h-10 items-center justify-center rounded-full border border-primary-glow/20 bg-glass px-6 text-xs font-bold text-muted-foreground transition-all hover:border-primary-glow/60 hover:text-primary-glow hover:shadow-[0_0_15px_rgba(96,165,250,0.5)]"
+                    key={social.id}
+                    href={social.href}
+                    target={social.href !== "#" ? "_blank" : undefined}
+                    rel={social.href !== "#" ? "noopener noreferrer" : undefined}
+                    className="flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-sm transition-transform hover:scale-110 hover:shadow-md"
                   >
-                    {social}
+                    {social.icon}
                   </a>
                 ))}
               </div>

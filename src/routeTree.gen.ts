@@ -10,17 +10,49 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SegmentsRouteImport } from './routes/segments'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as BrandRouteImport } from './routes/brand'
+import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ServicesIndexRouteImport } from './routes/services/index'
+import { Route as SegmentsIndexRouteImport } from './routes/segments/index'
 import { Route as IndustriesIndexRouteImport } from './routes/industries/index'
+import { Route as ValuesSustainabilityRouteImport } from './routes/values/sustainability'
+import { Route as ValuesSafetyRouteImport } from './routes/values/safety'
+import { Route as ValuesQualityRouteImport } from './routes/values/quality'
+import { Route as ValuesIntegrityRouteImport } from './routes/values/integrity'
+import { Route as ValuesInnovationRouteImport } from './routes/values/innovation'
+import { Route as ValuesCustomerRouteImport } from './routes/values/customer'
+import { Route as ServicesVesselsRouteImport } from './routes/services/vessels'
+import { Route as ServicesPlantErectionRouteImport } from './routes/services/plant-erection'
+import { Route as ServicesMaintenanceRouteImport } from './routes/services/maintenance'
+import { Route as ServicesHeavyFabricationRouteImport } from './routes/services/heavy-fabrication'
+import { Route as ServicesEpcContractingRouteImport } from './routes/services/epc-contracting'
+import { Route as ServicesAutomationRouteImport } from './routes/services/automation'
+import { Route as SegmentsSolarRouteImport } from './routes/segments/solar'
+import { Route as SegmentsHospitalRouteImport } from './routes/segments/hospital'
+import { Route as SegmentsFoodRouteImport } from './routes/segments/food'
+import { Route as SegmentsElectricalRouteImport } from './routes/segments/electrical'
+import { Route as SegmentsConstructionRouteImport } from './routes/segments/construction'
+import { Route as SegmentsAutomobileRouteImport } from './routes/segments/automobile'
+import { Route as IndustriesUkEngineeringRouteImport } from './routes/industries/uk-engineering'
+import { Route as IndustriesSolarRouteImport } from './routes/industries/solar'
 import { Route as IndustriesSmtechRouteImport } from './routes/industries/smtech'
+import { Route as IndustriesPackingRouteImport } from './routes/industries/packing'
 import { Route as IndustriesMstechRouteImport } from './routes/industries/mstech'
+import { Route as IndustriesLaserRouteImport } from './routes/industries/laser'
 import { Route as IndustriesHitechRouteImport } from './routes/industries/hitech'
-import { Route as IndustriesEstheraRouteImport } from './routes/industries/esthera'
+import { Route as IndustriesEsteraRouteImport } from './routes/industries/estera'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SegmentsRoute = SegmentsRouteImport.update({
+  id: '/segments',
+  path: '/segments',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -28,14 +60,135 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BrandRoute = BrandRouteImport.update({
+  id: '/brand',
+  path: '/brand',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const SegmentsIndexRoute = SegmentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SegmentsRoute,
+} as any)
 const IndustriesIndexRoute = IndustriesIndexRouteImport.update({
   id: '/industries/',
   path: '/industries/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesSustainabilityRoute = ValuesSustainabilityRouteImport.update({
+  id: '/values/sustainability',
+  path: '/values/sustainability',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesSafetyRoute = ValuesSafetyRouteImport.update({
+  id: '/values/safety',
+  path: '/values/safety',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesQualityRoute = ValuesQualityRouteImport.update({
+  id: '/values/quality',
+  path: '/values/quality',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesIntegrityRoute = ValuesIntegrityRouteImport.update({
+  id: '/values/integrity',
+  path: '/values/integrity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesInnovationRoute = ValuesInnovationRouteImport.update({
+  id: '/values/innovation',
+  path: '/values/innovation',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ValuesCustomerRoute = ValuesCustomerRouteImport.update({
+  id: '/values/customer',
+  path: '/values/customer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesVesselsRoute = ServicesVesselsRouteImport.update({
+  id: '/vessels',
+  path: '/vessels',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesPlantErectionRoute = ServicesPlantErectionRouteImport.update({
+  id: '/plant-erection',
+  path: '/plant-erection',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesMaintenanceRoute = ServicesMaintenanceRouteImport.update({
+  id: '/maintenance',
+  path: '/maintenance',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesHeavyFabricationRoute =
+  ServicesHeavyFabricationRouteImport.update({
+    id: '/heavy-fabrication',
+    path: '/heavy-fabrication',
+    getParentRoute: () => ServicesRoute,
+  } as any)
+const ServicesEpcContractingRoute = ServicesEpcContractingRouteImport.update({
+  id: '/epc-contracting',
+  path: '/epc-contracting',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const ServicesAutomationRoute = ServicesAutomationRouteImport.update({
+  id: '/automation',
+  path: '/automation',
+  getParentRoute: () => ServicesRoute,
+} as any)
+const SegmentsSolarRoute = SegmentsSolarRouteImport.update({
+  id: '/solar',
+  path: '/solar',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const SegmentsHospitalRoute = SegmentsHospitalRouteImport.update({
+  id: '/hospital',
+  path: '/hospital',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const SegmentsFoodRoute = SegmentsFoodRouteImport.update({
+  id: '/food',
+  path: '/food',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const SegmentsElectricalRoute = SegmentsElectricalRouteImport.update({
+  id: '/electrical',
+  path: '/electrical',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const SegmentsConstructionRoute = SegmentsConstructionRouteImport.update({
+  id: '/construction',
+  path: '/construction',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const SegmentsAutomobileRoute = SegmentsAutomobileRouteImport.update({
+  id: '/automobile',
+  path: '/automobile',
+  getParentRoute: () => SegmentsRoute,
+} as any)
+const IndustriesUkEngineeringRoute = IndustriesUkEngineeringRouteImport.update({
+  id: '/industries/uk-engineering',
+  path: '/industries/uk-engineering',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesSolarRoute = IndustriesSolarRouteImport.update({
+  id: '/industries/solar',
+  path: '/industries/solar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesSmtechRoute = IndustriesSmtechRouteImport.update({
@@ -43,9 +196,19 @@ const IndustriesSmtechRoute = IndustriesSmtechRouteImport.update({
   path: '/industries/smtech',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IndustriesPackingRoute = IndustriesPackingRouteImport.update({
+  id: '/industries/packing',
+  path: '/industries/packing',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndustriesMstechRoute = IndustriesMstechRouteImport.update({
   id: '/industries/mstech',
   path: '/industries/mstech',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndustriesLaserRoute = IndustriesLaserRouteImport.update({
+  id: '/industries/laser',
+  path: '/industries/laser',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndustriesHitechRoute = IndustriesHitechRouteImport.update({
@@ -53,84 +216,255 @@ const IndustriesHitechRoute = IndustriesHitechRouteImport.update({
   path: '/industries/hitech',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndustriesEstheraRoute = IndustriesEstheraRouteImport.update({
-  id: '/industries/esthera',
-  path: '/industries/esthera',
+const IndustriesEsteraRoute = IndustriesEsteraRouteImport.update({
+  id: '/industries/estera',
+  path: '/industries/estera',
   getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
-  '/industries/esthera': typeof IndustriesEstheraRoute
+  '/segments': typeof SegmentsRouteWithChildren
+  '/services': typeof ServicesRouteWithChildren
+  '/industries/estera': typeof IndustriesEsteraRoute
   '/industries/hitech': typeof IndustriesHitechRoute
+  '/industries/laser': typeof IndustriesLaserRoute
   '/industries/mstech': typeof IndustriesMstechRoute
+  '/industries/packing': typeof IndustriesPackingRoute
   '/industries/smtech': typeof IndustriesSmtechRoute
+  '/industries/solar': typeof IndustriesSolarRoute
+  '/industries/uk-engineering': typeof IndustriesUkEngineeringRoute
+  '/segments/automobile': typeof SegmentsAutomobileRoute
+  '/segments/construction': typeof SegmentsConstructionRoute
+  '/segments/electrical': typeof SegmentsElectricalRoute
+  '/segments/food': typeof SegmentsFoodRoute
+  '/segments/hospital': typeof SegmentsHospitalRoute
+  '/segments/solar': typeof SegmentsSolarRoute
+  '/services/automation': typeof ServicesAutomationRoute
+  '/services/epc-contracting': typeof ServicesEpcContractingRoute
+  '/services/heavy-fabrication': typeof ServicesHeavyFabricationRoute
+  '/services/maintenance': typeof ServicesMaintenanceRoute
+  '/services/plant-erection': typeof ServicesPlantErectionRoute
+  '/services/vessels': typeof ServicesVesselsRoute
+  '/values/customer': typeof ValuesCustomerRoute
+  '/values/innovation': typeof ValuesInnovationRoute
+  '/values/integrity': typeof ValuesIntegrityRoute
+  '/values/quality': typeof ValuesQualityRoute
+  '/values/safety': typeof ValuesSafetyRoute
+  '/values/sustainability': typeof ValuesSustainabilityRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/segments/': typeof SegmentsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
-  '/industries/esthera': typeof IndustriesEstheraRoute
+  '/industries/estera': typeof IndustriesEsteraRoute
   '/industries/hitech': typeof IndustriesHitechRoute
+  '/industries/laser': typeof IndustriesLaserRoute
   '/industries/mstech': typeof IndustriesMstechRoute
+  '/industries/packing': typeof IndustriesPackingRoute
   '/industries/smtech': typeof IndustriesSmtechRoute
+  '/industries/solar': typeof IndustriesSolarRoute
+  '/industries/uk-engineering': typeof IndustriesUkEngineeringRoute
+  '/segments/automobile': typeof SegmentsAutomobileRoute
+  '/segments/construction': typeof SegmentsConstructionRoute
+  '/segments/electrical': typeof SegmentsElectricalRoute
+  '/segments/food': typeof SegmentsFoodRoute
+  '/segments/hospital': typeof SegmentsHospitalRoute
+  '/segments/solar': typeof SegmentsSolarRoute
+  '/services/automation': typeof ServicesAutomationRoute
+  '/services/epc-contracting': typeof ServicesEpcContractingRoute
+  '/services/heavy-fabrication': typeof ServicesHeavyFabricationRoute
+  '/services/maintenance': typeof ServicesMaintenanceRoute
+  '/services/plant-erection': typeof ServicesPlantErectionRoute
+  '/services/vessels': typeof ServicesVesselsRoute
+  '/values/customer': typeof ValuesCustomerRoute
+  '/values/innovation': typeof ValuesInnovationRoute
+  '/values/integrity': typeof ValuesIntegrityRoute
+  '/values/quality': typeof ValuesQualityRoute
+  '/values/safety': typeof ValuesSafetyRoute
+  '/values/sustainability': typeof ValuesSustainabilityRoute
   '/industries': typeof IndustriesIndexRoute
+  '/segments': typeof SegmentsIndexRoute
+  '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/brand': typeof BrandRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
-  '/industries/esthera': typeof IndustriesEstheraRoute
+  '/segments': typeof SegmentsRouteWithChildren
+  '/services': typeof ServicesRouteWithChildren
+  '/industries/estera': typeof IndustriesEsteraRoute
   '/industries/hitech': typeof IndustriesHitechRoute
+  '/industries/laser': typeof IndustriesLaserRoute
   '/industries/mstech': typeof IndustriesMstechRoute
+  '/industries/packing': typeof IndustriesPackingRoute
   '/industries/smtech': typeof IndustriesSmtechRoute
+  '/industries/solar': typeof IndustriesSolarRoute
+  '/industries/uk-engineering': typeof IndustriesUkEngineeringRoute
+  '/segments/automobile': typeof SegmentsAutomobileRoute
+  '/segments/construction': typeof SegmentsConstructionRoute
+  '/segments/electrical': typeof SegmentsElectricalRoute
+  '/segments/food': typeof SegmentsFoodRoute
+  '/segments/hospital': typeof SegmentsHospitalRoute
+  '/segments/solar': typeof SegmentsSolarRoute
+  '/services/automation': typeof ServicesAutomationRoute
+  '/services/epc-contracting': typeof ServicesEpcContractingRoute
+  '/services/heavy-fabrication': typeof ServicesHeavyFabricationRoute
+  '/services/maintenance': typeof ServicesMaintenanceRoute
+  '/services/plant-erection': typeof ServicesPlantErectionRoute
+  '/services/vessels': typeof ServicesVesselsRoute
+  '/values/customer': typeof ValuesCustomerRoute
+  '/values/innovation': typeof ValuesInnovationRoute
+  '/values/integrity': typeof ValuesIntegrityRoute
+  '/values/quality': typeof ValuesQualityRoute
+  '/values/safety': typeof ValuesSafetyRoute
+  '/values/sustainability': typeof ValuesSustainabilityRoute
   '/industries/': typeof IndustriesIndexRoute
+  '/segments/': typeof SegmentsIndexRoute
+  '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/about'
+    | '/brand'
     | '/contact'
+    | '/segments'
     | '/services'
-    | '/industries/esthera'
+    | '/industries/estera'
     | '/industries/hitech'
+    | '/industries/laser'
     | '/industries/mstech'
+    | '/industries/packing'
     | '/industries/smtech'
+    | '/industries/solar'
+    | '/industries/uk-engineering'
+    | '/segments/automobile'
+    | '/segments/construction'
+    | '/segments/electrical'
+    | '/segments/food'
+    | '/segments/hospital'
+    | '/segments/solar'
+    | '/services/automation'
+    | '/services/epc-contracting'
+    | '/services/heavy-fabrication'
+    | '/services/maintenance'
+    | '/services/plant-erection'
+    | '/services/vessels'
+    | '/values/customer'
+    | '/values/innovation'
+    | '/values/integrity'
+    | '/values/quality'
+    | '/values/safety'
+    | '/values/sustainability'
     | '/industries/'
+    | '/segments/'
+    | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/about'
+    | '/brand'
     | '/contact'
-    | '/services'
-    | '/industries/esthera'
+    | '/industries/estera'
     | '/industries/hitech'
+    | '/industries/laser'
     | '/industries/mstech'
+    | '/industries/packing'
     | '/industries/smtech'
+    | '/industries/solar'
+    | '/industries/uk-engineering'
+    | '/segments/automobile'
+    | '/segments/construction'
+    | '/segments/electrical'
+    | '/segments/food'
+    | '/segments/hospital'
+    | '/segments/solar'
+    | '/services/automation'
+    | '/services/epc-contracting'
+    | '/services/heavy-fabrication'
+    | '/services/maintenance'
+    | '/services/plant-erection'
+    | '/services/vessels'
+    | '/values/customer'
+    | '/values/innovation'
+    | '/values/integrity'
+    | '/values/quality'
+    | '/values/safety'
+    | '/values/sustainability'
     | '/industries'
+    | '/segments'
+    | '/services'
   id:
     | '__root__'
     | '/'
+    | '/about'
+    | '/brand'
     | '/contact'
+    | '/segments'
     | '/services'
-    | '/industries/esthera'
+    | '/industries/estera'
     | '/industries/hitech'
+    | '/industries/laser'
     | '/industries/mstech'
+    | '/industries/packing'
     | '/industries/smtech'
+    | '/industries/solar'
+    | '/industries/uk-engineering'
+    | '/segments/automobile'
+    | '/segments/construction'
+    | '/segments/electrical'
+    | '/segments/food'
+    | '/segments/hospital'
+    | '/segments/solar'
+    | '/services/automation'
+    | '/services/epc-contracting'
+    | '/services/heavy-fabrication'
+    | '/services/maintenance'
+    | '/services/plant-erection'
+    | '/services/vessels'
+    | '/values/customer'
+    | '/values/innovation'
+    | '/values/integrity'
+    | '/values/quality'
+    | '/values/safety'
+    | '/values/sustainability'
     | '/industries/'
+    | '/segments/'
+    | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  BrandRoute: typeof BrandRoute
   ContactRoute: typeof ContactRoute
-  ServicesRoute: typeof ServicesRoute
-  IndustriesEstheraRoute: typeof IndustriesEstheraRoute
+  SegmentsRoute: typeof SegmentsRouteWithChildren
+  ServicesRoute: typeof ServicesRouteWithChildren
+  IndustriesEsteraRoute: typeof IndustriesEsteraRoute
   IndustriesHitechRoute: typeof IndustriesHitechRoute
+  IndustriesLaserRoute: typeof IndustriesLaserRoute
   IndustriesMstechRoute: typeof IndustriesMstechRoute
+  IndustriesPackingRoute: typeof IndustriesPackingRoute
   IndustriesSmtechRoute: typeof IndustriesSmtechRoute
+  IndustriesSolarRoute: typeof IndustriesSolarRoute
+  IndustriesUkEngineeringRoute: typeof IndustriesUkEngineeringRoute
+  ValuesCustomerRoute: typeof ValuesCustomerRoute
+  ValuesInnovationRoute: typeof ValuesInnovationRoute
+  ValuesIntegrityRoute: typeof ValuesIntegrityRoute
+  ValuesQualityRoute: typeof ValuesQualityRoute
+  ValuesSafetyRoute: typeof ValuesSafetyRoute
+  ValuesSustainabilityRoute: typeof ValuesSustainabilityRoute
   IndustriesIndexRoute: typeof IndustriesIndexRoute
 }
 
@@ -143,11 +477,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/segments': {
+      id: '/segments'
+      path: '/segments'
+      fullPath: '/segments'
+      preLoaderRoute: typeof SegmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/brand': {
+      id: '/brand'
+      path: '/brand'
+      fullPath: '/brand'
+      preLoaderRoute: typeof BrandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -157,11 +512,165 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/services/': {
+      id: '/services/'
+      path: '/'
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/segments/': {
+      id: '/segments/'
+      path: '/'
+      fullPath: '/segments/'
+      preLoaderRoute: typeof SegmentsIndexRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
     '/industries/': {
       id: '/industries/'
       path: '/industries'
       fullPath: '/industries/'
       preLoaderRoute: typeof IndustriesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/sustainability': {
+      id: '/values/sustainability'
+      path: '/values/sustainability'
+      fullPath: '/values/sustainability'
+      preLoaderRoute: typeof ValuesSustainabilityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/safety': {
+      id: '/values/safety'
+      path: '/values/safety'
+      fullPath: '/values/safety'
+      preLoaderRoute: typeof ValuesSafetyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/quality': {
+      id: '/values/quality'
+      path: '/values/quality'
+      fullPath: '/values/quality'
+      preLoaderRoute: typeof ValuesQualityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/integrity': {
+      id: '/values/integrity'
+      path: '/values/integrity'
+      fullPath: '/values/integrity'
+      preLoaderRoute: typeof ValuesIntegrityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/innovation': {
+      id: '/values/innovation'
+      path: '/values/innovation'
+      fullPath: '/values/innovation'
+      preLoaderRoute: typeof ValuesInnovationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/values/customer': {
+      id: '/values/customer'
+      path: '/values/customer'
+      fullPath: '/values/customer'
+      preLoaderRoute: typeof ValuesCustomerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/vessels': {
+      id: '/services/vessels'
+      path: '/vessels'
+      fullPath: '/services/vessels'
+      preLoaderRoute: typeof ServicesVesselsRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/plant-erection': {
+      id: '/services/plant-erection'
+      path: '/plant-erection'
+      fullPath: '/services/plant-erection'
+      preLoaderRoute: typeof ServicesPlantErectionRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/maintenance': {
+      id: '/services/maintenance'
+      path: '/maintenance'
+      fullPath: '/services/maintenance'
+      preLoaderRoute: typeof ServicesMaintenanceRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/heavy-fabrication': {
+      id: '/services/heavy-fabrication'
+      path: '/heavy-fabrication'
+      fullPath: '/services/heavy-fabrication'
+      preLoaderRoute: typeof ServicesHeavyFabricationRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/epc-contracting': {
+      id: '/services/epc-contracting'
+      path: '/epc-contracting'
+      fullPath: '/services/epc-contracting'
+      preLoaderRoute: typeof ServicesEpcContractingRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/services/automation': {
+      id: '/services/automation'
+      path: '/automation'
+      fullPath: '/services/automation'
+      preLoaderRoute: typeof ServicesAutomationRouteImport
+      parentRoute: typeof ServicesRoute
+    }
+    '/segments/solar': {
+      id: '/segments/solar'
+      path: '/solar'
+      fullPath: '/segments/solar'
+      preLoaderRoute: typeof SegmentsSolarRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/segments/hospital': {
+      id: '/segments/hospital'
+      path: '/hospital'
+      fullPath: '/segments/hospital'
+      preLoaderRoute: typeof SegmentsHospitalRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/segments/food': {
+      id: '/segments/food'
+      path: '/food'
+      fullPath: '/segments/food'
+      preLoaderRoute: typeof SegmentsFoodRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/segments/electrical': {
+      id: '/segments/electrical'
+      path: '/electrical'
+      fullPath: '/segments/electrical'
+      preLoaderRoute: typeof SegmentsElectricalRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/segments/construction': {
+      id: '/segments/construction'
+      path: '/construction'
+      fullPath: '/segments/construction'
+      preLoaderRoute: typeof SegmentsConstructionRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/segments/automobile': {
+      id: '/segments/automobile'
+      path: '/automobile'
+      fullPath: '/segments/automobile'
+      preLoaderRoute: typeof SegmentsAutomobileRouteImport
+      parentRoute: typeof SegmentsRoute
+    }
+    '/industries/uk-engineering': {
+      id: '/industries/uk-engineering'
+      path: '/industries/uk-engineering'
+      fullPath: '/industries/uk-engineering'
+      preLoaderRoute: typeof IndustriesUkEngineeringRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/solar': {
+      id: '/industries/solar'
+      path: '/industries/solar'
+      fullPath: '/industries/solar'
+      preLoaderRoute: typeof IndustriesSolarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/smtech': {
@@ -171,11 +680,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesSmtechRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/industries/packing': {
+      id: '/industries/packing'
+      path: '/industries/packing'
+      fullPath: '/industries/packing'
+      preLoaderRoute: typeof IndustriesPackingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/industries/mstech': {
       id: '/industries/mstech'
       path: '/industries/mstech'
       fullPath: '/industries/mstech'
       preLoaderRoute: typeof IndustriesMstechRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/industries/laser': {
+      id: '/industries/laser'
+      path: '/industries/laser'
+      fullPath: '/industries/laser'
+      preLoaderRoute: typeof IndustriesLaserRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/industries/hitech': {
@@ -185,24 +708,85 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndustriesHitechRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/industries/esthera': {
-      id: '/industries/esthera'
-      path: '/industries/esthera'
-      fullPath: '/industries/esthera'
-      preLoaderRoute: typeof IndustriesEstheraRouteImport
+    '/industries/estera': {
+      id: '/industries/estera'
+      path: '/industries/estera'
+      fullPath: '/industries/estera'
+      preLoaderRoute: typeof IndustriesEsteraRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
 }
 
+interface SegmentsRouteChildren {
+  SegmentsAutomobileRoute: typeof SegmentsAutomobileRoute
+  SegmentsConstructionRoute: typeof SegmentsConstructionRoute
+  SegmentsElectricalRoute: typeof SegmentsElectricalRoute
+  SegmentsFoodRoute: typeof SegmentsFoodRoute
+  SegmentsHospitalRoute: typeof SegmentsHospitalRoute
+  SegmentsSolarRoute: typeof SegmentsSolarRoute
+  SegmentsIndexRoute: typeof SegmentsIndexRoute
+}
+
+const SegmentsRouteChildren: SegmentsRouteChildren = {
+  SegmentsAutomobileRoute: SegmentsAutomobileRoute,
+  SegmentsConstructionRoute: SegmentsConstructionRoute,
+  SegmentsElectricalRoute: SegmentsElectricalRoute,
+  SegmentsFoodRoute: SegmentsFoodRoute,
+  SegmentsHospitalRoute: SegmentsHospitalRoute,
+  SegmentsSolarRoute: SegmentsSolarRoute,
+  SegmentsIndexRoute: SegmentsIndexRoute,
+}
+
+const SegmentsRouteWithChildren = SegmentsRoute._addFileChildren(
+  SegmentsRouteChildren,
+)
+
+interface ServicesRouteChildren {
+  ServicesAutomationRoute: typeof ServicesAutomationRoute
+  ServicesEpcContractingRoute: typeof ServicesEpcContractingRoute
+  ServicesHeavyFabricationRoute: typeof ServicesHeavyFabricationRoute
+  ServicesMaintenanceRoute: typeof ServicesMaintenanceRoute
+  ServicesPlantErectionRoute: typeof ServicesPlantErectionRoute
+  ServicesVesselsRoute: typeof ServicesVesselsRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
+}
+
+const ServicesRouteChildren: ServicesRouteChildren = {
+  ServicesAutomationRoute: ServicesAutomationRoute,
+  ServicesEpcContractingRoute: ServicesEpcContractingRoute,
+  ServicesHeavyFabricationRoute: ServicesHeavyFabricationRoute,
+  ServicesMaintenanceRoute: ServicesMaintenanceRoute,
+  ServicesPlantErectionRoute: ServicesPlantErectionRoute,
+  ServicesVesselsRoute: ServicesVesselsRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
+}
+
+const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
+  ServicesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  BrandRoute: BrandRoute,
   ContactRoute: ContactRoute,
-  ServicesRoute: ServicesRoute,
-  IndustriesEstheraRoute: IndustriesEstheraRoute,
+  SegmentsRoute: SegmentsRouteWithChildren,
+  ServicesRoute: ServicesRouteWithChildren,
+  IndustriesEsteraRoute: IndustriesEsteraRoute,
   IndustriesHitechRoute: IndustriesHitechRoute,
+  IndustriesLaserRoute: IndustriesLaserRoute,
   IndustriesMstechRoute: IndustriesMstechRoute,
+  IndustriesPackingRoute: IndustriesPackingRoute,
   IndustriesSmtechRoute: IndustriesSmtechRoute,
+  IndustriesSolarRoute: IndustriesSolarRoute,
+  IndustriesUkEngineeringRoute: IndustriesUkEngineeringRoute,
+  ValuesCustomerRoute: ValuesCustomerRoute,
+  ValuesInnovationRoute: ValuesInnovationRoute,
+  ValuesIntegrityRoute: ValuesIntegrityRoute,
+  ValuesQualityRoute: ValuesQualityRoute,
+  ValuesSafetyRoute: ValuesSafetyRoute,
+  ValuesSustainabilityRoute: ValuesSustainabilityRoute,
   IndustriesIndexRoute: IndustriesIndexRoute,
 }
 export const routeTree = rootRouteImport
