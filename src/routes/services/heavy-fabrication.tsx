@@ -33,7 +33,7 @@ function HeavyFabricationPage() {
       {/* CONTENT HEAVY OVERVIEW */}
       <section className="mx-auto max-w-7xl px-8 py-32 grid lg:grid-cols-2 gap-24 items-start">
         <Reveal>
-           <h2 className="font-display text-4xl md:text-6xl font-black uppercase text-white mb-8 border-b border-white/10 pb-8">
+           <h2 className="font-display text-4xl md:text-6xl font-black uppercase text-black mb-8 border-b border-black/10 pb-8">
               Forging The <br/><span className="text-primary">Future.</span>
            </h2>
            <div className="space-y-8 text-lg text-gray-400 leading-relaxed">

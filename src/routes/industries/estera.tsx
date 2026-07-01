@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Reveal } from "@/components/ui/animations";
-import electricalImg from "@/assets/electrical_switchgear.png";
+import electricalImg from "@/assets/estera_electrical.png";
 
 export const Route = createFileRoute("/industries/estera")({
   component: EsteraPage,
@@ -28,37 +28,31 @@ function EsteraPage() {
             <div className="md:col-span-8 bg-[#111] border border-[#00e5ff]/20 p-12 rounded-3xl relative overflow-hidden group">
                <div className="absolute inset-0 bg-gradient-to-br from-[#00e5ff]/10 to-transparent opacity-0 group-hover:opacity-100 transition duration-500" />
                <Reveal delay={0.1}>
-                  <h3 className="text-3xl font-bold text-white mb-6 uppercase">Advanced Automation</h3>
-                  <p className="text-gray-400 text-lg leading-relaxed">
-                    ESTERA specializes in intelligent power distribution and PLC automation. We design and manufacture low and medium voltage switchgears, motor control centers, and highly complex industrial automation panels.
+                  <span className="text-[#00e5ff] font-mono tracking-widest uppercase mb-4 block text-sm">Division</span>
+                  <h3 className="text-4xl md:text-6xl font-bold text-white mb-2 uppercase leading-none">Estera Electrical</h3>
+                  <h4 className="text-2xl md:text-3xl font-bold text-gray-500 mb-8 uppercase">Products</h4>
+                  <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-10">
+                    A specialist division of MS TECH delivering robust electrical solutions — switchgear, control panels, distribution systems and custom engineered products built for demanding industrial environments.
                   </p>
-               </Reveal>
-            </div>
-
-            <div className="md:col-span-4 h-full min-h-[300px] rounded-3xl overflow-hidden border border-[#00e5ff]/20">
-               <img src={electricalImg} alt="ESTERA" className="w-full h-full object-cover mix-blend-luminosity opacity-70 hover:opacity-100 hover:mix-blend-normal transition duration-500" />
-            </div>
-
-            <div className="md:col-span-4 bg-[#111] border border-[#00e5ff]/20 p-12 rounded-3xl flex flex-col justify-center items-center text-center">
-               <Reveal delay={0.2}>
-                  <span className="text-5xl font-black text-white block mb-2">24/7</span>
-                  <span className="text-[#00e5ff] font-mono uppercase text-sm tracking-widest">Power Reliability</span>
-               </Reveal>
-            </div>
-
-            <div className="md:col-span-8 bg-[#111] border border-[#00e5ff]/20 p-12 rounded-3xl">
-               <Reveal delay={0.3}>
-                  <div className="grid sm:grid-cols-2 gap-8">
-                     <div>
-                        <h4 className="text-white font-bold uppercase mb-2 text-xl">Switchgears</h4>
-                        <p className="text-gray-500 text-sm">Custom engineered LT & HT panels ensuring maximum safety and efficiency.</p>
-                     </div>
-                     <div>
-                        <h4 className="text-white font-bold uppercase mb-2 text-xl">Control Systems</h4>
-                        <p className="text-gray-500 text-sm">State-of-the-art PLC and SCADA integration for full plant control.</p>
-                     </div>
+                  
+                  <div className="space-y-4">
+                     {[
+                       "Low & Medium Voltage Switchgear",
+                       "Motor Control Centers (MCC)",
+                       "Power Distribution Boards",
+                       "Automation & Control Panels"
+                     ].map((item, i) => (
+                       <div key={i} className="flex items-center text-gray-200 font-medium text-lg">
+                          <span className="w-2 h-2 bg-[#00e5ff] rounded-full mr-4 shadow-[0_0_10px_#00e5ff]" />
+                          {item}
+                       </div>
+                     ))}
                   </div>
                </Reveal>
+            </div>
+
+            <div className="md:col-span-4 h-full min-h-[400px] md:min-h-full rounded-3xl overflow-hidden border border-[#00e5ff]/20 relative">
+               <img src={electricalImg} alt="Estera Electrical Products" className="absolute inset-0 w-full h-full object-cover mix-blend-luminosity opacity-80 hover:opacity-100 hover:mix-blend-normal transition duration-500" />
             </div>
          </div>
       </div>

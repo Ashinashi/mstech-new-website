@@ -78,6 +78,9 @@ function SMTechPage() {
               <p className="mt-6 text-lg sm:text-xl text-gray-400 font-light leading-relaxed max-w-2xl">
                 Driving industrial engineering through absolute mechanical precision. From high-tolerance custom tooling to massive assembly components, we manufacture the core systems that move the global economy.
               </p>
+              <a href="https://smtechengineeringindia.com/" target="_blank" rel="noopener noreferrer" className="mt-8 inline-block px-8 py-3 bg-cyan-500 text-white font-bold uppercase tracking-widest text-sm rounded hover:bg-cyan-400 transition-colors duration-300 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                View More Details
+              </a>
             </Reveal>
 
             {/* Technical Stats Table */}

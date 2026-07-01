@@ -1,22 +1,26 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   motion,
 } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Factory, Droplet, Settings, ArrowRight } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import factoryWeldingImg from "@/assets/factory_welding.png";
-import factoryAssemblyImg from "@/assets/factory_assembly.png";
+import factoryWeldingImg from "@/assets/hero_worker.png";
+import factoryAssemblyImg from "@/assets/factory.jpg";
 import mechanicalImg from "@/assets/mechanical_factory.png";
 import factoryImg from "@/assets/factory.jpg";
 import engineeringImg from "@/assets/engineering.jpg";
-import electricalImg from "@/assets/electrical.jpg";
+import electricalImg from "@/assets/estera_electrical.png";
 import hitechImg from "@/assets/hitech.jpg";
 import solarFarmImg from "@/assets/solar_farm.png";
 import laserCuttingImg from "@/assets/laser_cutting.png";
 import industrialPackingImg from "@/assets/industrial_packing.png";
 import powderCoatingImg from "@/assets/powder_coating.png";
-import electricalSwitchgearImg from "@/assets/electrical_switchgear.png";
+import electricalSwitchgearImg from "@/assets/estera_electrical.png";
+
+import workerImg1 from "@/assets/south_indian_workers_metal_box_1.png";
+import workerImg2 from "@/assets/south_indian_workers_metal_box_3.png";
+import workerImg3 from "@/assets/south_indian_workers_metal_box_4.png";
 
 export const Route = createFileRoute("/")({
   component: Index,
@@ -72,9 +76,9 @@ function Hero() {
           </p>
           
           <div className="flex flex-col items-center gap-12">
-            <button className="bg-primary hover:bg-primary-deep text-white px-8 py-4 text-sm font-bold tracking-widest uppercase transition-colors shadow-lg">
+            <Link to="/contact" className="bg-primary hover:bg-primary-deep text-white px-8 py-4 text-sm font-bold tracking-widest uppercase transition-colors shadow-lg">
               Get to Know Us
-            </button>
+            </Link>
             
             {/* Dots (now in normal flow to avoid overlapping) */}
             <div className="flex justify-center gap-3 z-30">
@@ -129,7 +133,7 @@ function BeyondSection() {
           {/* Left: Image with floating stats */}
           <Reveal className="relative">
             <div className="relative h-[600px] w-full">
-              <img src={factoryAssemblyImg} alt="Factory" className="h-full w-full object-cover" />
+              <img src={workerImg1} alt="Factory Assembly" className="h-full w-full object-cover" />
             </div>
           </Reveal>
 
@@ -170,7 +174,7 @@ function EngineeringSection() {
   return (
     <section className="relative py-24 md:py-32 bg-secondary text-white overflow-hidden clip-angled">
       <div className="absolute inset-0">
-        <img src={factoryWeldingImg} alt="Engineering" className="h-full w-full object-cover opacity-20 mix-blend-luminosity" />
+        <img src={workerImg2} alt="Engineering" className="h-full w-full object-cover opacity-20 mix-blend-luminosity" />
       </div>
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 md:px-8 text-center flex flex-col items-center">
         <Reveal>
@@ -243,7 +247,7 @@ function HiTechSection() {
         <div className="grid md:grid-cols-2 gap-12 md:gap-24 items-center">
           <Reveal className="relative order-2 md:order-1">
              <div className="relative h-[500px] border-r-8 border-primary">
-                <img src={mechanicalImg} alt="Hi-Tech" className="h-full w-full object-cover" />
+                <img src={workerImg3} alt="Hi-Tech" className="h-full w-full object-cover" />
              </div>
           </Reveal>
           <Reveal delay={0.2} className="order-1 md:order-2">
@@ -325,7 +329,7 @@ function GroupCompaniesSection() {
     { 
       title: "SM Tech", 
       desc: "Delivering core industrial solutions and comprehensive EPC services with a focus on sustainable infrastructure development. We handle end-to-end project management from conceptualization to full-scale commissioning.",
-      img: factoryWeldingImg,
+      img: workerImg1,
       span: "md:col-span-2 md:row-span-2"
     },
     { 

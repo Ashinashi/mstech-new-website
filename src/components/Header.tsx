@@ -26,13 +26,14 @@ export function Header() {
       name: "Industries", 
       href: "/industries",
       subItems: [
+        { name: "ESTERA", href: "/industries/estera" },
         { name: "SM Tech", href: "/industries/smtech" },
-        { name: "HI-TECH Fiber Industries", href: "/industries/hitech" },
-        { name: "MS Tech Engineering Company", href: "/industries/mstech" },
-        { name: "UK Engineering & Powder Coating", href: "/industries/uk-engineering" },
-        { name: "SM Tech Packing & Forwarding", href: "/industries/packing" },
-        { name: "SM Tech Laser Industries", href: "/industries/laser" },
-        { name: "Solar Division", href: "/industries/solar" },
+        { name: "HI-TECH", href: "/industries/hitech" },
+        /* { name: "MS Tech Engineering Company", href: "/industries/mstech" }, */
+        /* { name: "UK Engineering & Powder Coating", href: "/industries/uk-engineering" }, */
+        /* { name: "SM Tech Packing & Forwarding", href: "/industries/packing" }, */
+        /* { name: "SM Tech Laser Industries", href: "/industries/laser" }, */
+        /* { name: "Solar Division", href: "/industries/solar" }, */
       ]
     },
     { 

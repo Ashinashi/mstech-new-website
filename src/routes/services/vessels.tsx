@@ -16,7 +16,7 @@ function VesselsPage() {
               <span className="text-primary">& Heat Exchangers.</span>
             </h1>
             <p className="text-2xl text-gray-600 leading-relaxed border-l-4 border-primary pl-6">
-              Engineering the ultimate containment solutions for extreme pressures, corrosive chemicals, and volatile thermal transfers.
+              Engineering the ultimate containment solutions for extreme pressure, corrosive chemicals, and volatile thermal transfer.
             </p>
          </Reveal>
 

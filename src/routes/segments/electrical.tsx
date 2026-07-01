@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Reveal } from '@/components/ui/animations';
-import bgImg from '@/assets/electrical_switchgear.png';
+import bgImg from '@/assets/estera_electrical.png';
 
 export const Route = createFileRoute('/segments/electrical')({
   component: ElectricalPage,

@@ -25,7 +25,7 @@ function BrandPage() {
               <span className="text-primary font-bold tracking-widest uppercase text-sm">Identity</span>
               <span className="h-px w-12 bg-primary"></span>
             </div>
-            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-black uppercase mb-8 drop-shadow-xl">
+            <h1 className="font-display text-5xl sm:text-6xl md:text-8xl font-black uppercase mb-8">
               Our <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-glow">Brand.</span>
             </h1>
             <p className="mx-auto max-w-2xl text-gray-400 text-lg leading-relaxed">

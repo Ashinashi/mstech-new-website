@@ -30,7 +30,7 @@ function PackingPage() {
       num: "04",
       title: "Multimodal Forwarding",
       icon: <Truck className="w-5 h-5 text-sky-400" />,
-      desc: "Complete logistics logistics management coordinating flat-racks, open-top containers, breakbulk vessels, and heavy road transport.",
+      desc: "Complete logistics management coordinating flat-racks, open-top containers, breakbulk vessels, and heavy road transport.",
     },
   ];
 

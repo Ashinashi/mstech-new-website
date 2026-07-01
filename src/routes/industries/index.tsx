@@ -18,18 +18,24 @@ export const Route = createFileRoute("/industries/")({
 function ServicesPage() {
   const services = [
     {
+      title: "ESTERA",
+      description: "ESTERA specializes in intelligent power distribution and PLC automation.",
+      image: electricalImg,
+      link: "/industries/estera",
+    },
+    {
       title: "SM Tech",
       description: "Delivering core industrial solutions and comprehensive EPC services with a focus on sustainable infrastructure development.",
       image: factoryImg,
       link: "/industries/smtech",
     },
     {
-      title: "HI-TECH Fiber Industries",
+      title: "HI-TECH",
       description: "Specializing in the advanced manufacturing of high-strength fiber and composite materials critical for heavy machinery.",
       image: hitechImg,
       link: "/industries/hitech",
     },
-    {
+    /* {
       title: "MS Tech Engineering Company",
       description: "The backbone of our precision engineering. We design and construct massive pressure vessels and complex steel architectures.",
       image: engineeringImg,
@@ -58,7 +64,7 @@ function ServicesPage() {
       description: "Driving the transition to renewable energy with comprehensive solar infrastructure. We design and install large-scale industrial solar plants.",
       image: solarFarmImg,
       link: "/industries/solar",
-    }
+    } */
   ];
 
   return (

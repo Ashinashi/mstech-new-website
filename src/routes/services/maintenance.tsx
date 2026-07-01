@@ -13,7 +13,7 @@ function MaintenancePage() {
       <section className="mx-auto max-w-5xl px-8 pt-32 pb-24 text-center">
          <Reveal>
             <p className="text-primary font-bold uppercase tracking-[0.5em] mb-6">Service Division / 04</p>
-            <h1 className="font-display text-5xl md:text-8xl font-black uppercase text-white mb-12">
+            <h1 className="font-display text-5xl md:text-8xl font-black uppercase text-black mb-12">
                Industrial <br/> Maintenance.
             </h1>
             <p className="text-xl text-gray-400 leading-relaxed">
@@ -33,7 +33,7 @@ function MaintenancePage() {
          
          <Reveal>
             <div className="space-y-6">
-               <h2 className="font-display text-4xl uppercase font-bold text-white border-b border-primary pb-4 inline-block">Predictive & Preventive Care</h2>
+               <h2 className="font-display text-4xl uppercase font-bold text-black border-b border-primary pb-4 inline-block">Predictive & Preventive Care</h2>
                <div className="space-y-6 text-lg text-gray-400 leading-relaxed mt-8">
                   <p>
                      Modern industry cannot afford to operate on a "fix it when it breaks" philosophy. MS TECH utilizes advanced predictive maintenance strategies, including vibration analysis, thermal imaging, and acoustic emission testing, to monitor the real-time health of your rotary and static equipment.
@@ -47,7 +47,7 @@ function MaintenancePage() {
 
          <Reveal>
             <div className="space-y-6">
-               <h2 className="font-display text-4xl uppercase font-bold text-white border-b border-primary pb-4 inline-block">Turnarounds & Planned Shutdowns</h2>
+               <h2 className="font-display text-4xl uppercase font-bold text-black border-b border-primary pb-4 inline-block">Turnarounds & Planned Shutdowns</h2>
                <div className="space-y-6 text-lg text-gray-400 leading-relaxed mt-8">
                   <p>
                      Executing a plant turnaround is a monumental logistical challenge. Entire sections of a refinery or power plant must be safely taken offline, purged, disassembled, inspected, repaired, and brought back online within an incredibly tight schedule.
@@ -61,7 +61,7 @@ function MaintenancePage() {
 
          <Reveal>
             <div className="space-y-6">
-               <h2 className="font-display text-4xl uppercase font-bold text-white border-b border-primary pb-4 inline-block">Emergency Response</h2>
+               <h2 className="font-display text-4xl uppercase font-bold text-black border-b border-primary pb-4 inline-block">Emergency Response</h2>
                <div className="space-y-6 text-lg text-gray-400 leading-relaxed mt-8">
                   <p>
                      Despite the best preventive measures, extreme industrial environments can yield unexpected failures. When a critical asset goes offline, every minute equates to massive revenue loss.

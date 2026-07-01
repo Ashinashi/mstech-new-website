@@ -101,11 +101,16 @@ function HiTechPage() {
                  HI TECH
                </h1>
             </Reveal>
-            <Reveal delay={0.2}>
-               <p className="max-w-2xl mx-auto text-xl text-gray-600 font-light">
-                 Pushing the boundaries of precision engineering. We specialize in high-performance turbocharger systems and next-generation mechanical assemblies.
-               </p>
-            </Reveal>
+             <Reveal delay={0.2}>
+                <div className="flex flex-col items-center gap-8">
+                  <p className="max-w-2xl mx-auto text-xl text-gray-600 font-light">
+                    Pushing the boundaries of precision engineering. We specialize in high-performance turbocharger systems and next-generation mechanical assemblies.
+                  </p>
+                  <a href="https://hitechengineeringind.com/" target="_blank" rel="noopener noreferrer" className="inline-block px-8 py-3 bg-black text-white font-bold uppercase tracking-widest text-sm rounded-full hover:bg-gray-800 transition-colors duration-300 shadow-xl">
+                    View More Details
+                  </a>
+                </div>
+             </Reveal>
          </div>
       </div>
 

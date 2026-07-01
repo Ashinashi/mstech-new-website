@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Reveal } from '@/components/ui/animations';
 import mechanicalImg from '@/assets/mechanical_factory.png';
-import assemblyImg from '@/assets/factory_assembly.png';
+import assemblyImg from '@/assets/factory.jpg';
 
 export const Route = createFileRoute('/segments/automobile')({
   component: AutomobilePage,
